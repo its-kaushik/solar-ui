@@ -9,6 +9,7 @@ import CTAButton from '@/components/CTAButton';
 
 export const metadata: Metadata = {
   title: 'Solar Subsidy Guide — Delhi',
+  alternates: { canonical: '/subsidy-guide' },
   description:
     'Complete guide to solar panel subsidies in Delhi. PM Surya Ghar Yojana (up to Rs 78,000), Delhi state subsidy (up to Rs 78,000), and Generation-Based Incentive (Rs 3/kWh).',
   openGraph: {
@@ -113,7 +114,7 @@ export default function SubsidyGuidePage() {
             We Handle the Entire Subsidy Process
           </h2>
           <p className="mt-2 text-sm text-text-light sm:text-base">
-            Don&apos;t worry about paperwork. From BSES registration to PM Surya Ghar application
+            Don&apos;t worry about paperwork. From the DISCOM net-metering application (BSES, TPDDL, NDMC or DHBVN) to the PM Surya Ghar application
             to subsidy disbursement — we take care of everything on your behalf.
           </p>
           <div className="mt-4">
@@ -136,11 +137,11 @@ export default function SubsidyGuidePage() {
           },
           {
             q: 'Who is eligible for solar subsidy in Delhi?',
-            a: 'Residential consumers with a valid electricity connection from BSES (Delhi) are eligible for both central and state subsidies. The system must be on-grid with net metering.',
+            a: 'Residential consumers with a valid Delhi electricity connection (BSES Rajdhani, BSES Yamuna, TPDDL or NDMC) are eligible for both central and state subsidies. In Haryana (DHBVN or UHBVN), eligible homes get the central subsidy. The system must be grid-connected with net metering — on-grid or hybrid.',
           },
           {
             q: 'Do I need to apply for subsidy myself?',
-            a: 'No. We handle the entire subsidy application process on your behalf — from BSES registration and PM Surya Ghar portal submission to net metering and subsidy disbursement.',
+            a: 'No. We handle the entire subsidy application process on your behalf — from the DISCOM net-metering application and PM Surya Ghar portal submission to net metering and subsidy disbursement.',
           },
           {
             q: 'How long does it take to get the subsidy money?',

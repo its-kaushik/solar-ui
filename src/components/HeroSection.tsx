@@ -3,9 +3,9 @@ import CTAButton from './CTAButton';
 import GoogleRating from './GoogleRating';
 
 const trustBadges = [
+  { icon: Award, label: 'PM Surya Ghar Empanelled · Delhi & Haryana' },
+  { icon: BadgeCheck, label: 'BSES · TPDDL · DHBVN Net Metering' },
   { icon: Shield, label: 'MNRE Enrolled' },
-  { icon: BadgeCheck, label: 'BSES Registered' },
-  { icon: Award, label: 'PM Surya Ghar Empaneled' },
 ];
 
 export default function HeroSection() {

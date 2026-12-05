@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: 'Raytrix Energy',
     short_name: 'Raytrix Energy',
     description:
-      'Rooftop solar installation in Delhi with up to Rs 1,56,000 government subsidy. BSES registered.',
+      'PM Surya Ghar empanelled rooftop solar installer for Delhi & Haryana. Up to Rs 1,56,000 subsidy in Delhi.',
     start_url: '/',
     display: 'standalone',
     background_color: '#F3F4F6',

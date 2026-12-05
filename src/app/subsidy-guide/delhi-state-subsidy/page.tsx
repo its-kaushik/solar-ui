@@ -9,6 +9,7 @@ import CTAButton from '@/components/CTAButton';
 
 export const metadata: Metadata = {
   title: 'Delhi State Solar Subsidy & GBI',
+  alternates: { canonical: '/subsidy-guide/delhi-state-subsidy' },
   description:
     'Delhi state solar subsidy: up to Rs 78,000 for a 3KW home system, on top of the central Rs 78,000. Plus Generation-Based Incentive (GBI) of Rs 2-3 per kWh for 5 years. Complete guide.',
   openGraph: {
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
 };
 
 const otherBenefits = [
-  { title: 'Free Bi-Directional Meter', description: 'BSES provides a free net meter for systems up to 10 KW.' },
+  { title: 'Free Bi-Directional Meter', description: 'Your Delhi DISCOM (BSES, TPDDL or NDMC) provides a free net meter for systems up to 10 KW.' },
   { title: '100% Charge Exemptions', description: 'Full exemption from wheeling charge, banking charge, and cross-subsidy surcharge for systems commissioned before March 2027.' },
   { title: 'Net Metering Fees Waived', description: 'Application and processing fees for net metering are waived under the Delhi Solar Policy.' },
   { title: 'No Electrical Inspection', description: 'Solar plants up to 500 KVA are exempt from electrical inspection requirements.' },
@@ -74,7 +75,7 @@ export default function DelhiStateSubsidyPage() {
             </table>
           </div>
           <p className="mt-4 text-xs text-text-light">
-            Approved by the Delhi Cabinet in September 2026 under the amended Delhi Solar Energy Policy. State subsidy is available for residential consumers in the BSES area (Delhi) and is stackable with the central PM Surya Ghar subsidy.
+            Approved by the Delhi Cabinet in September 2026 under the amended Delhi Solar Energy Policy. State subsidy is available for residential consumers of every Delhi DISCOM — BSES Rajdhani, BSES Yamuna, Tata Power-DDL (TPDDL) and NDMC — and is stackable with the central PM Surya Ghar subsidy.
           </p>
         </div>
       </SectionWrapper>
@@ -174,7 +175,7 @@ export default function DelhiStateSubsidyPage() {
         faqs={[
           {
             q: 'Who is eligible for Delhi state solar subsidy?',
-            a: 'Residential consumers with a valid BSES electricity connection in Delhi are eligible. The system must be on-grid with net metering. Both new and existing homes qualify.',
+            a: 'Residential consumers with a valid Delhi electricity connection (BSES Rajdhani, BSES Yamuna, TPDDL or NDMC) are eligible. The system must be on-grid with net metering. Both new and existing homes qualify.',
           },
           {
             q: 'Can I get both central and Delhi state subsidy?',

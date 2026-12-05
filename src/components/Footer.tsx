@@ -1,8 +1,8 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { Phone, Mail, MapPin, MessageCircle } from 'lucide-react';
+import { Phone, Mail, MapPin, MessageCircle, Clock } from 'lucide-react';
 import SocialLinks from './SocialLinks';
-import { offices } from '@/data/offices';
+import { offices, openingHours, registeredOffice } from '@/data/offices';
 
 const footerLinks = {
   services: {
@@ -102,14 +102,24 @@ export default function Footer() {
                 raytrixenergy@gmail.com
               </a>
               {offices.map((office) => (
-                <div key={office.label} className="flex items-start gap-2 text-sm text-gray-300">
+                <a
+                  key={office.label}
+                  href={office.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-start gap-2 text-sm text-gray-300 transition-colors hover:text-white"
+                >
                   <MapPin className="h-4 w-4 shrink-0 mt-0.5" />
                   <span>
                     <span className="block font-medium text-white">{office.label}</span>
                     {office.fullAddress}
                   </span>
-                </div>
+                </a>
               ))}
+              <div className="flex items-center gap-2 text-sm text-gray-300">
+                <Clock className="h-4 w-4 shrink-0" />
+                {openingHours.label}
+              </div>
             </div>
 
             {/* Social media */}
@@ -141,17 +151,18 @@ export default function Footer() {
         {/* Credentials & badges */}
         <div className="mt-10 border-t border-gray-700 pt-8">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-gray-300">
+            <span>PM Surya Ghar Empanelled Vendor — Delhi &amp; Haryana</span>
+            <span className="hidden sm:inline">|</span>
+            <span>Net metering: BSES Rajdhani · BSES Yamuna · TPDDL · NDMC · DHBVN · UHBVN</span>
+            <span className="hidden sm:inline">|</span>
             <span>MNRE Enrolled</span>
-            <span className="hidden sm:inline">|</span>
-            <span>BSES Registered</span>
-            <span className="hidden sm:inline">|</span>
-            <span>PM Surya Ghar Empaneled</span>
           </div>
         </div>
 
         {/* Copyright */}
         <div className="mt-6 border-t border-gray-700 pt-6 text-center text-xs text-gray-400">
           <p>CIN: U35105DL2026OPC465236 &nbsp;·&nbsp; GSTIN: 07AAPCR7379M1ZB</p>
+          <p className="mt-1">Registered office: {registeredOffice.fullAddress}</p>
           <p className="mt-1">&copy; {new Date().getFullYear()} Raytrix Energy (OPC) Private Limited. All rights reserved.</p>
         </div>
       </div>

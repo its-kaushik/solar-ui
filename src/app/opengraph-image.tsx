@@ -48,7 +48,7 @@ export default async function OGImage() {
             marginTop: 16,
           }}
         >
-          Up to Rs 1,56,000 Government Subsidy | BSES Registered | MNRE Enrolled
+          PM Surya Ghar Empanelled · Delhi &amp; Haryana | Up to Rs 1,56,000 Subsidy in Delhi
         </div>
       </div>
     ),

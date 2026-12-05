@@ -17,6 +17,7 @@ import CTAButton from '@/components/CTAButton';
 
 export const metadata: Metadata = {
   title: 'Commercial Solar Installation',
+  alternates: { canonical: '/services/commercial' },
   description:
     'Scalable rooftop solar solutions for offices, factories, and housing societies in Delhi-NCR. Reduce electricity costs, earn GBI, and get accelerated depreciation benefits.',
   openGraph: {
@@ -64,7 +65,7 @@ const segments = [
 ];
 
 const serviceAreas = [
-  { area: 'Delhi', note: 'GBI + Net metering via BSES' },
+  { area: 'Delhi', note: 'GBI + net metering via BSES, TPDDL or NDMC' },
   { area: 'Faridabad', note: 'Net metering available' },
   { area: 'Gurgaon', note: 'Net metering available' },
 ];

@@ -17,12 +17,13 @@ import CTAButton from '@/components/CTAButton';
 
 export const metadata: Metadata = {
   title: 'How to Apply for Solar Subsidy',
+  alternates: { canonical: '/subsidy-guide/how-to-apply' },
   description:
-    'Step-by-step guide to applying for rooftop solar subsidy in Delhi. We handle the entire process — PM Surya Ghar, BSES registration, net metering, and subsidy disbursement.',
+    'Step-by-step guide to applying for rooftop solar subsidy in Delhi. We handle the entire process — PM Surya Ghar, DISCOM net metering (BSES, TPDDL, NDMC, DHBVN), and subsidy disbursement.',
   openGraph: {
     title: 'How to Apply for Solar Subsidy — Raytrix Energy',
     description:
-      'Step-by-step guide to applying for rooftop solar subsidy in Delhi. We handle the entire process — PM Surya Ghar, BSES registration, net metering, and subsidy disbursement.',
+      'Step-by-step guide to applying for rooftop solar subsidy in Delhi. We handle the entire process — PM Surya Ghar, DISCOM net metering (BSES, TPDDL, NDMC, DHBVN), and subsidy disbursement.',
     type: 'website',
     siteName: 'Raytrix Energy',
     locale: 'en_IN',
@@ -61,14 +62,14 @@ const steps = [
   {
     icon: Gauge,
     title: 'Net Metering & Inspection',
-    description: 'We coordinate with BSES for net meter installation, grid synchronization, and DISCOM inspection. BSES provides a free bi-directional meter.',
+    description: 'We coordinate with your DISCOM (BSES, TPDDL, NDMC or DHBVN) for net meter installation, grid synchronisation, and inspection.',
     youDo: 'Nothing — we handle it',
-    weDo: 'BSES coordination, meter installation, inspection',
+    weDo: 'DISCOM coordination, meter installation, inspection',
   },
   {
     icon: IndianRupee,
     title: 'Subsidy Disbursement',
-    description: 'We upload the commissioning report on the PM Surya Ghar portal. Subsidy is transferred directly to your bank account via DBT within 30-45 days.',
+    description: 'We upload the commissioning report on the PM Surya Ghar portal. Subsidy is transferred directly to your bank account via DBT, about 45 days after commissioning.',
     youDo: 'Receive subsidy in your bank account',
     weDo: 'Commissioning report upload, follow-up until disbursement',
   },
@@ -172,7 +173,7 @@ export default function HowToApplyPage() {
                 </tr>
                 <tr>
                   <td className="py-3 pr-4 text-text">Subsidy Disbursement</td>
-                  <td className="py-3 text-text-light">30-45 days</td>
+                  <td className="py-3 text-text-light">About 45 days after commissioning</td>
                 </tr>
               </tbody>
             </table>

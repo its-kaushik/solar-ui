@@ -8,12 +8,13 @@ import Breadcrumbs from '@/components/Breadcrumbs';
 import WhatsAppButton from '@/components/WhatsAppButton';
 import CallButton from '@/components/CallButton';
 import SocialLinks from '@/components/SocialLinks';
-import { offices } from '@/data/offices';
+import { offices, openingHours } from '@/data/offices';
 
 export const metadata: Metadata = {
   title: 'Contact Us — Free Solar Consultation',
+  alternates: { canonical: '/contact' },
   description:
-    'Get a free consultation for rooftop solar installation in Delhi. Call, WhatsApp, or fill the form — we respond within 24 hours.',
+    'Free rooftop solar consultation in Delhi & Haryana. Call, WhatsApp, or fill the form — we call back within 30 minutes, 9 AM–10 PM, all 7 days.',
 };
 
 const contactDetails = [
@@ -42,12 +43,12 @@ const contactDetails = [
   {
     icon: MapPin,
     label: 'Service Area',
-    value: 'Delhi, Faridabad, Gurgaon',
+    value: 'All of Delhi and Haryana, including Faridabad & Gurgaon',
   },
   {
     icon: Clock,
-    label: 'Response Time',
-    value: 'Within 24 hours',
+    label: 'Hours & Callback',
+    value: `${openingHours.label} · we call back within 30 minutes`,
   },
 ];
 
@@ -122,9 +123,9 @@ export default function ContactPage() {
               {/* Trust note */}
               <div className="mt-6 rounded-xl bg-accent/5 border border-accent/20 p-4">
                 <p className="text-xs text-text-light">
-                  <span className="font-semibold text-text">BSES registered vendor.</span>{' '}
-                  MNRE enrolled. All installations comply with DISCOM regulations and qualify for
-                  PM Surya Ghar subsidy.
+                  <span className="font-semibold text-text">PM Surya Ghar empanelled vendor for Delhi &amp; Haryana.</span>{' '}
+                  MNRE enrolled. We handle net metering with BSES Rajdhani, BSES Yamuna, TPDDL, NDMC, DHBVN
+                  and UHBVN. Eligible residential systems qualify for the PM Surya Ghar subsidy.
                 </p>
               </div>
             </div>
@@ -136,7 +137,7 @@ export default function ContactPage() {
       <SectionWrapper className="bg-bg-white">
         <SectionHeading
           title="Our Offices & Service Area"
-          subtitle="Offices in Delhi and Faridabad, serving Delhi, Faridabad, and Gurgaon — all eligible for the central PM Surya Ghar subsidy, with Delhi also getting the state top-up."
+          subtitle="Offices in Delhi and Faridabad, serving all of Delhi and Haryana. Eligible homes get the central PM Surya Ghar subsidy, and Delhi homes also get the state top-up."
         />
         <div className="mx-auto max-w-3xl">
           <div className="grid gap-4 sm:grid-cols-2">
@@ -181,8 +182,9 @@ export default function ContactPage() {
             </Link>
           </div>
           <p className="mt-3 text-center text-xs text-text-light">
-            Faridabad &amp; Gurgaon (Haryana) receive the central PM Surya Ghar subsidy of up to ₹78,000. The
-            additional Delhi state subsidy and GBI apply to Delhi (BSES) connections only.
+            Eligible homes in Faridabad &amp; Gurgaon (Haryana) get the central PM Surya Ghar subsidy of up to ₹78,000
+            (BPL households using under 2,400 units a year may get an extra ₹50,000 from Haryana). The additional
+            Delhi state subsidy and GBI apply to Delhi connections only (BSES, TPDDL or NDMC).
           </p>
         </div>
       </SectionWrapper>

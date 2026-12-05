@@ -1,48 +1,39 @@
 import { Project } from '@/types';
 
+// Real Raytrix Energy installations only. Never add illustrative or sample projects here.
+// Photos are added to `images` once they are processed into public/images/projects/<id>/.
 export const projects: Project[] = [
   {
-    id: '1',
-    title: 'Residential 3KW On-Grid System',
-    area: 'Greater Kailash, South Delhi',
-    systemSize: '3 KW',
-    systemType: 'on-grid',
-    date: '2026-02-15',
-    images: ['/images/projects/placeholder-1.jpg'],
-    description:
-      'Complete on-grid installation with net metering and PM Surya Ghar subsidy. Customer saving Rs 2,500+ per month.',
-  },
-  {
-    id: '2',
-    title: 'Residential 5KW Hybrid System',
-    area: 'Saket, South Delhi',
-    systemSize: '5 KW',
-    systemType: 'hybrid',
-    date: '2026-02-20',
-    images: ['/images/projects/placeholder-2.jpg'],
-    description:
-      'Hybrid system with lithium-ion battery backup. Uninterrupted power during outages with net metering benefits.',
-  },
-  {
-    id: '3',
-    title: 'Commercial 10KW On-Grid System',
-    area: 'Nehru Place, South Delhi',
+    id: 'dlf-phase-1-solar-pergola',
+    title: '10 kW On-Grid Solar Pergola',
+    area: 'DLF Phase 1, Gurugram',
+    serviceArea: 'gurgaon',
     systemSize: '10 KW',
     systemType: 'on-grid',
-    date: '2026-03-01',
-    images: ['/images/projects/placeholder-3.jpg'],
+    images: [],
     description:
-      'Office building rooftop installation. Significantly reduced electricity costs with accelerated depreciation benefits.',
+      'An elevated solar pergola that powers the home and keeps the terrace usable underneath. DHBVN net metering handled end to end.',
   },
   {
-    id: '4',
-    title: 'Residential 2KW On-Grid System',
-    area: 'Faridabad, Haryana',
-    systemSize: '2 KW',
+    id: 'jharoda-kalan-3x5kw',
+    title: '3 × 5 kW On-Grid Systems on One Roof',
+    area: 'Jharoda Kalan, Najafgarh, Delhi',
+    serviceArea: 'delhi',
+    systemSize: '15 KW (3 × 5 KW)',
     systemType: 'on-grid',
-    date: '2026-03-10',
-    images: ['/images/projects/placeholder-4.jpg'],
+    images: [],
     description:
-      'Compact rooftop system for a 2BHK home. Customer electricity bill reduced by 80%.',
+      'One family, three electricity connections, three separate 5 kW systems on a shared roof — each connection received its own subsidy. BSES Rajdhani net metering.',
+  },
+  {
+    id: 'sangam-vihar-3kw',
+    title: '3 kW On-Grid Home System',
+    area: 'Sangam Vihar, South Delhi',
+    serviceArea: 'delhi',
+    systemSize: '3 KW',
+    systemType: 'on-grid',
+    images: [],
+    description:
+      'A rooftop system for a family home close to our Sangam Vihar office, with BSES Rajdhani net metering.',
   },
 ];

@@ -15,16 +15,17 @@ import {
 import SectionWrapper from '@/components/SectionWrapper';
 import SectionHeading from '@/components/SectionHeading';
 import CTAButton from '@/components/CTAButton';
-import { offices, postalAddress, registeredOffice } from '@/data/offices';
+import { delhiOffice, geoCoordinates, offices, postalAddress } from '@/data/offices';
 
 export const metadata: Metadata = {
   title: 'About Us',
+  alternates: { canonical: '/about' },
   description:
-    'Learn about Raytrix Energy (OPC) Private Limited — a Delhi-based solar installation company registered with BSES and MNRE. Our mission, values, and credentials.',
+    'Raytrix Energy (OPC) Private Limited is a PM Surya Ghar empanelled rooftop solar company based in Sangam Vihar, South Delhi, with a branch in Faridabad. Our story, founder, and credentials.',
   openGraph: {
     title: 'About Us — Raytrix Energy',
     description:
-      'Learn about Raytrix Energy (OPC) Private Limited — a Delhi-based solar installation company registered with BSES and MNRE. Our mission, values, and credentials.',
+      'Raytrix Energy (OPC) Private Limited is a PM Surya Ghar empanelled rooftop solar company based in Sangam Vihar, South Delhi, with a branch in Faridabad. Our story, founder, and credentials.',
     type: 'website',
     siteName: 'Raytrix Energy',
     locale: 'en_IN',
@@ -35,7 +36,7 @@ const values = [
   {
     icon: Sparkles,
     title: 'Quality First',
-    description: 'We use only top-tier equipment from trusted manufacturers like Adani and Vikram Solar.',
+    description: 'We use only top-tier equipment from trusted manufacturers like Adani and Waaree.',
   },
   {
     icon: Eye,
@@ -55,9 +56,9 @@ const values = [
 ];
 
 const credentials = [
-  { icon: BadgeCheck, label: 'BSES DISCOM — Registered Vendor' },
+  { icon: Shield, label: 'PM Surya Ghar Yojana — Empanelled Vendor (Delhi & Haryana)' },
+  { icon: BadgeCheck, label: 'Net metering — BSES, TPDDL, NDMC, DHBVN & UHBVN' },
   { icon: Award, label: 'MNRE — Enrolled' },
-  { icon: Shield, label: 'PM Surya Ghar Yojana — Empaneled' },
   { icon: BadgeCheck, label: 'CIN — U35105DL2026OPC465236' },
   { icon: BadgeCheck, label: 'GSTIN — 07AAPCR7379M1ZB' },
   { icon: BadgeCheck, label: 'MSME Registered' },
@@ -83,7 +84,9 @@ export default function AboutPage() {
             url: 'https://www.raytrixenergy.com',
             logo: 'https://www.raytrixenergy.com/brand/logo-stacked.png',
             email: 'raytrixenergy@gmail.com',
-            address: postalAddress(registeredOffice),
+            address: postalAddress(delhiOffice),
+            geo: geoCoordinates(delhiOffice),
+            hasMap: delhiOffice.gbpUrl,
             location: offices.map((office) => ({
               '@type': 'Place',
               name: `Raytrix Energy — ${office.label}`,
@@ -163,9 +166,10 @@ export default function AboutPage() {
               approvals, and installations on their own.
             </p>
             <p>
-              As a BSES registered vendor and MNRE enrolled company, we handle the complete
+              As a PM Surya Ghar empanelled vendor for Delhi and Haryana, we handle the complete
               solar journey for our customers — from the initial site survey to panel installation,
-              net metering, DISCOM approvals, and government subsidy applications. Our customers
+              net metering with BSES Rajdhani, BSES Yamuna, Tata Power-DDL (TPDDL), NDMC, DHBVN and UHBVN,
+              and government subsidy applications. Our customers
               don&apos;t need to worry about paperwork or technical details. We take care of everything.
             </p>
             <p>
@@ -206,7 +210,7 @@ export default function AboutPage() {
       <SectionWrapper className="bg-bg-white">
         <SectionHeading
           title="Our Credentials"
-          subtitle="Registered, enrolled, and empaneled — the trust signals that matter."
+          subtitle="Registered, enrolled, and empanelled — the trust signals that matter."
         />
         <div className="mx-auto max-w-3xl">
           <div className="grid gap-3 sm:grid-cols-2">
@@ -247,7 +251,8 @@ export default function AboutPage() {
             ))}
           </div>
           <p className="mt-4 text-center text-xs text-text-light">
-            PM Surya Ghar subsidy is available only for residential projects in Delhi (BSES area).
+            Subsidies apply to residential connections. The Delhi state subsidy and GBI apply to Delhi
+            connections only (BSES, TPDDL or NDMC); Haryana homes get the central PM Surya Ghar subsidy.
           </p>
         </div>
       </SectionWrapper>

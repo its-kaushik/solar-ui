@@ -88,7 +88,7 @@ function buildEmailHTML(body: ContactBody): string {
         </div>
       </div>
       <div style="padding: 12px 24px; background: #F3F4F6; border-radius: 0 0 12px 12px; border: 1px solid #E5E7EB; border-top: none;">
-        <p style="margin: 0; font-size: 12px; color: #9CA3AF;">This lead was submitted via raytrixenergy.com. Please respond within 24 hours.</p>
+        <p style="margin: 0; font-size: 12px; color: #9CA3AF;">This lead was submitted via raytrixenergy.com. Call back within 30 minutes (9 AM–10 PM).</p>
       </div>
     </div>
   `;
