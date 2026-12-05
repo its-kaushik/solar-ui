@@ -67,7 +67,6 @@ export interface CalculatorResult {
   netCostMax: number;
   monthlyGeneration: number;
   monthlySavings: number;
-  annualGBI: number;
   paybackYearsMin: number;
   paybackYearsMax: number;
   totalSavings25Years: number;

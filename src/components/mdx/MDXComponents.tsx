@@ -66,7 +66,7 @@ function CTABanner({
 }
 
 // Subsidy table component for embedding in blog posts
-function SubsidyTable({ type }: { type: 'central' | 'state' | 'gbi' }) {
+function SubsidyTable({ type }: { type: 'central' | 'state' }) {
   if (type === 'central') {
     return (
       <div className="my-6 overflow-x-auto">
@@ -128,32 +128,7 @@ function SubsidyTable({ type }: { type: 'central' | 'state' | 'gbi' }) {
     );
   }
 
-  // GBI
-  return (
-    <div className="my-6 overflow-x-auto">
-      <table className="w-full text-sm">
-        <thead>
-          <tr className="border-b border-gray-200 bg-primary/5">
-            <th className="px-4 py-3 text-left font-semibold text-text">System Size</th>
-            <th className="px-4 py-3 text-left font-semibold text-text">GBI Rate</th>
-            <th className="px-4 py-3 text-left font-semibold text-text">Duration</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr className="border-b border-gray-100">
-            <td className="px-4 py-3 text-text-light">Up to 3 KW</td>
-            <td className="px-4 py-3 font-semibold text-accent">Rs 3/kWh</td>
-            <td className="px-4 py-3 text-text-light">5 years</td>
-          </tr>
-          <tr>
-            <td className="px-4 py-3 text-text-light">3 KW to 10 KW</td>
-            <td className="px-4 py-3 font-semibold text-accent">Rs 2/kWh</td>
-            <td className="px-4 py-3 text-text-light">5 years</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  );
+  return null;
 }
 
 export const mdxComponents: MDXComponents = {

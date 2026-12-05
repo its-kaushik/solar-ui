@@ -185,7 +185,7 @@ export default function ContactPage() {
           <p className="mt-3 text-center text-xs text-text-light">
             Eligible homes in Faridabad &amp; Gurgaon (Haryana) get the central PM Surya Ghar subsidy of up to ₹78,000
             (BPL households using under 2,400 units a year may get an extra ₹50,000 from Haryana). The additional
-            Delhi state subsidy and GBI apply to Delhi connections only (BSES, TPDDL or NDMC).
+            Delhi state subsidy applies to Delhi connections only (BSES, TPDDL or NDMC).
           </p>
         </div>
       </SectionWrapper>

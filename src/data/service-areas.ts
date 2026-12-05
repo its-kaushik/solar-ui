@@ -91,7 +91,7 @@ export const serviceAreas: ServiceArea[] = [
     ],
     subsidyNote: [
       'Faridabad homeowners are eligible for the central PM Surya Ghar Muft Bijli Yojana subsidy of up to ₹78,000 for a 3 kW or larger residential system — ₹30,000 per kW for the first 2 kW plus ₹18,000 for the third kW. This is a national scheme and applies in Haryana exactly as it does elsewhere in India; the application is filed on the national portal with DHBVN as your DISCOM.',
-      'One honest clarification: the additional Delhi state subsidy (up to ₹78,000) and the Delhi Generation-Based Incentive apply only to Delhi connections (BSES, TPDDL or NDMC), not in Haryana. So a Faridabad home qualifies for up to ₹78,000 central subsidy rather than the ₹1,56,000 combined figure quoted for Delhi. (BPL households using under 2,400 units a year may get an extra ₹50,000 from the Haryana government.) We confirm the exact amount for your system upfront — no surprises.',
+      'One honest clarification: the additional Delhi state subsidy (up to ₹78,000) applies only to Delhi connections (BSES, TPDDL or NDMC), not in Haryana. So a Faridabad home qualifies for up to ₹78,000 central subsidy rather than the ₹1,56,000 combined figure quoted for Delhi. (BPL households using under 2,400 units a year may get an extra ₹50,000 from the Haryana government.) We confirm the exact amount for your system upfront — no surprises.',
     ],
     mapQuery: faridabadOffice.mapQuery,
     office: faridabadOffice,
@@ -102,7 +102,7 @@ export const serviceAreas: ServiceArea[] = [
       },
       {
         q: 'Do I get a solar subsidy in Faridabad?',
-        a: 'Yes. Faridabad homes qualify for the central PM Surya Ghar subsidy of up to ₹78,000 for a 3 kW or larger residential system. The Delhi state subsidy and GBI are Delhi-only, so for most homes the benefit here is the central subsidy of up to ₹78,000. BPL households using under 2,400 units a year may get an extra ₹50,000 from the Haryana government.',
+        a: 'Yes. Faridabad homes qualify for the central PM Surya Ghar subsidy of up to ₹78,000 for a 3 kW or larger residential system. The Delhi state subsidy is Delhi-only, so for most homes the benefit here is the central subsidy of up to ₹78,000. BPL households using under 2,400 units a year may get an extra ₹50,000 from the Haryana government.',
       },
       {
         q: 'Which DISCOM handles net metering in Faridabad?',
@@ -190,13 +190,13 @@ export const serviceAreas: ServiceArea[] = [
     ],
     subsidyNote: [
       'Gurgaon homeowners are eligible for the central PM Surya Ghar Muft Bijli Yojana subsidy of up to ₹78,000 for a 3 kW or larger residential system — ₹30,000 per kW for the first 2 kW plus ₹18,000 for the third kW. It is a national scheme, filed on the national portal with DHBVN as your DISCOM, and applies in Haryana just as it does across India.',
-      'To be clear: because Gurgaon is in Haryana and not served by a Delhi DISCOM, the extra Delhi state subsidy and the Delhi GBI do not apply — your home qualifies for up to ₹78,000 central subsidy, not the ₹1,56,000 Delhi figure. (BPL households using under 2,400 units a year may get an extra ₹50,000 from the Haryana government.) We confirm the exact amount for your roof before you commit.',
+      'To be clear: because Gurgaon is in Haryana and not served by a Delhi DISCOM, the extra Delhi state subsidy does not apply — your home qualifies for up to ₹78,000 central subsidy, not the ₹1,56,000 Delhi figure. (BPL households using under 2,400 units a year may get an extra ₹50,000 from the Haryana government.) We confirm the exact amount for your roof before you commit.',
     ],
     mapQuery: 'Gurgaon, Haryana',
     faqs: [
       {
         q: 'Do I get a solar subsidy in Gurgaon?',
-        a: 'Yes. Gurgaon (Gurugram) homes qualify for the central PM Surya Ghar subsidy of up to ₹78,000 for a 3 kW or larger residential system. The Delhi state subsidy and GBI are Delhi-only and do not apply in Haryana, so for most homes the benefit is the central subsidy of up to ₹78,000. BPL households using under 2,400 units a year may get an extra ₹50,000 from the Haryana government.',
+        a: 'Yes. Gurgaon (Gurugram) homes qualify for the central PM Surya Ghar subsidy of up to ₹78,000 for a 3 kW or larger residential system. The Delhi state subsidy is Delhi-only and does not apply in Haryana, so for most homes the benefit is the central subsidy of up to ₹78,000. BPL households using under 2,400 units a year may get an extra ₹50,000 from the Haryana government.',
       },
       {
         q: 'Which DISCOM handles net metering in Gurgaon?',
@@ -304,9 +304,9 @@ export const serviceAreas: ServiceArea[] = [
         text: 'What happens between installation and your first net-metered bill.',
       },
       {
-        label: 'Delhi state subsidy & GBI',
+        label: 'Delhi state subsidy (2026)',
         href: '/subsidy-guide/delhi-state-subsidy',
-        text: 'How the Delhi top-up subsidy and generation-based incentive work.',
+        text: 'How the Delhi top-up subsidy works after the September 2026 policy amendment.',
       },
     ],
     mapQuery: 'Raytrix Energy, Sangam Vihar, New Delhi',

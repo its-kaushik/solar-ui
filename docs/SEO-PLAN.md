@@ -236,11 +236,28 @@ Rule: **every page must have real proof behind it** (an office, a photographed p
 |---|---|
 | `/pricing` page with 3/5/10 kW cards (cost → subsidy → net cost → payback). Already in ACTION-PLAN; needs your prices. **Prices differ between Delhi and Haryana → separate price tables per state** (Delhi / Haryana tabs on `/pricing`; the Delhi table on the Delhi 3 kW article; the Haryana table on the Faridabad and Gurgaon pages). GPT adds: show **one dated, GST-inclusive gross price** with inclusions, possible site extras and the **amount payable before any subsidy**, and add the same to the 3 kW price article. Verde Solaire already does this. *(Decision: are you willing to publish a representative price?)* **✅ Done (Dec 2026):** `/pricing` with Delhi and Haryana sections, Offer schema, per-card WhatsApp quote buttons; prices in `src/data/pricing.ts`; Delhi 3 kW rows in the 3 kW article; Haryana prices in the Faridabad/Gurgaon cost FAQs; prices in `llms.txt`. | Code + You |
 | **One net-metering guide per DISCOM** (a page whose title matches the search is what ranks for "X net metering"): keep and extend `bses-net-metering-process-delhi` (Rajdhani + Yamuna); add **TPDDL / Tata Power-DDL net metering** (use both names) and **DHBVN net metering (Gurgaon/Faridabad/Palwal)**; NDMC and UHBVN later | Code |
-| Delhi page: one section per DISCOM with the areas it serves; each location page names its own DISCOM | Code |
-| **Delhi Solar Policy 2.0 explainer** ("Free 3 kW solar in Delhi: who qualifies, the 400-unit rule, how to apply"). A trending, high-intent search since Sept 2026, and an ideal LLM-citable page. Write it after the subsidy facts are confirmed. | Code + You |
-| Hindi subsidy page ("सोलर सब्सिडी कैसे मिलेगी — दिल्ली/हरियाणा") | Code |
+| Delhi page: one section per DISCOM with the areas it serves; each location page names its own DISCOM ✅ done (Delhi hub DISCOM table) | Code |
+| **Delhi Solar Policy 2.0 explainer** ("Free 3 kW solar in Delhi: who qualifies, the 400-unit rule, how to apply"). A trending, high-intent search since Sept 2026, and an ideal LLM-citable page. **Plan (Dec 2026): Step B below.** | Code |
+| ~~Hindi subsidy page~~ — dropped (decision 5 Dec 2026) | — |
 | 2 blog posts a month, mixing price questions ("5kW solar price Delhi"), anxiety questions (roof leak, AC, cleaning) and local topics (TPDDL net metering, DHBVN process, farmhouse solar) | Code + You |
 | Each new case study → a project-list entry, GBP post and location-page update | You → Code |
+
+#### Policy content plan (agreed 5 Dec 2026) — order A → D → B → C
+
+**Verified facts (official, read in full):** Delhi Solar Energy Policy 2023 (Second Amendment), Department of Power GNCTD, notification **F. No. DOP-EE/21/2026-EE and REM-POWER DEPARTMENT/6436, dated 17 September 2026** ([gazette PDF](https://solar.delhi.gov.in/public/assets/solar/delhi_solar_energy_policy_2023_second_amendment.pdf); [Power Dept summary](https://solar.delhi.gov.in/public/assets/solar/for-more-information.pdf)):
+- Clause 4.4.1: **GBI discontinued for new domestic installations**, value "upfronted" into the state capital subsidy; existing beneficiaries keep GBI; C&I keep GBI for 5 years; new GHS/RWA installs also get it upfront.
+- Clause 4.4.2: residential state subsidy **₹26,000/kW up to 3 kW (max ₹78,000)**, nothing extra above 3 kW; lower of that or (cost − PM Surya Ghar subsidy); total subsidy ≤ project cost. Until the IPGCL ULA/DISCOM-Trusteeship empanelment completes, consumers may use **any PM Surya Ghar empanelled vendor** at ₹26,000/kW. PMSG-portal applicants get the state subsidy by **DBT**.
+- GHS/RWA common areas: central ₹18,000/kW + Delhi ₹11,000/kW (up to 500 kW @ 3 kW/house).
+- ≤ 400 units/month (FY 2025-26 average): **free rooftop solar up to 3 kW** under the ULA model (tender pending; 1.10 lakh installs by 28 Feb 2027). > 400 units: ₹78,000 capital subsidy. Overall target 2,20,000 installs, first-come-first-served; policy valid to 31 Mar 2030.
+- Clause 5.8: PM Surya Ghar CFA requires **DCR** (domestic modules with domestic cells); non-DCR makes the installation ineligible.
+- Unverified (do not publish yet): the MNRE window letting net-metered projects commission without ALMM List-II cells **until 31 Dec 2026** (PIB release 18 Jul 2026, PRID 2286144 — PIB blocks automated fetches; Mayank to save it to `docs/sources/`), and the PM Surya Ghar "Give It Up" exemption (reportedly to 31 Mar 2027). Confirmed baseline (MNRE): net-metered projects commissioned on/after 1 Jun 2026 must use ALMM List-I modules and List-II cells.
+
+| Step | Scope | Status |
+|---|---|---|
+| **A. GBI correction** | Remove GBI promises for new homes everywhere (~20 files); calculator no longer adds GBI; homepage savings panel rebuilt from the price list (≈₹30,000/yr, ₹39,000 after subsidy, ~15-month payback); commercial GBI corrected to ₹1/unit (first 200 MW); flat-owners post: GHS rates ₹18,000 + ₹11,000/kW | ✅ built (branch `fix/delhi-gbi`) |
+| **D. Faridabad 5 kW on-grid vs hybrid** | ₹2,60,000 vs ₹4,25,000 (GST incl., Dec 2026); Deye 5 kWh lithium (~90% DoD ≈ 4.6 kWh usable); backed-up loads, runtime at 500 W / 1 kW, battery warranty; Faridabad page only (no Delhi 5 kW hybrid price) | ⬜ |
+| **B. Delhi Solar Policy 2026 explainer** | Rewrite `/subsidy-guide/delhi-state-subsidy` in place: what changed and when (cite notification), the 0–200 / 201–400 / 400+ tiers, free-solar ULA scheme labelled "tender pending", "why install now with an empanelled vendor", audit the "other benefits" list and the 2–3 month disbursement line against the gazette; byline, citations, FAQ | ⬜ |
+| **C. DCR explainer** | New `/subsidy-guide/dcr-solar-panels`: what DCR means, ALMM List-I vs List-II, the 1 Jun 2026 rule, DCR for subsidy (cite gazette 5.8), "from January 2027 every system we install for net metering uses DCR / List-II panels" (confirmed); add 31 Dec 2026 and "Give It Up" only once the PIB/MNRE text is in `docs/sources/`. Target: live before 31 Dec 2026 | ⬜ |
 
 ---
 

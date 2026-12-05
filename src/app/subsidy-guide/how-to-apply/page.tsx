@@ -193,7 +193,7 @@ export default function HowToApplyPage() {
               PM Surya Ghar Yojana <ArrowRight className="h-4 w-4" />
             </Link>
             <Link href="/subsidy-guide/delhi-state-subsidy" className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:text-primary-light">
-              Delhi State Subsidy & GBI <ArrowRight className="h-4 w-4" />
+              Delhi State Subsidy <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
         </div>

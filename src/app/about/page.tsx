@@ -68,7 +68,7 @@ const credentials = [
 ];
 
 const serviceAreas = [
-  { area: 'Delhi', type: 'Up to ₹1,56,000 subsidy (central + Delhi state), plus GBI', highlight: true },
+  { area: 'Delhi', type: 'Up to ₹1,56,000 subsidy (central + Delhi state)', highlight: true },
   { area: 'Faridabad', type: 'Up to ₹78,000 central PM Surya Ghar subsidy', highlight: false },
   { area: 'Gurgaon', type: 'Up to ₹78,000 central PM Surya Ghar subsidy', highlight: false },
 ];
@@ -133,7 +133,7 @@ export default function AboutPage() {
             </p>
             <p>
               We work across all of Delhi and Haryana. Delhi homes get the largest benefit (central PM Surya
-              Ghar plus the Delhi state subsidy, up to ₹1,56,000, and GBI), while homes in Haryana —
+              Ghar plus the Delhi state subsidy, up to ₹1,56,000), while homes in Haryana —
               including Faridabad and Gurgaon — get the central PM Surya Ghar subsidy of up to ₹78,000.
             </p>
           </div>
@@ -225,7 +225,7 @@ export default function AboutPage() {
             ))}
           </div>
           <p className="mt-4 text-center text-xs text-text-light">
-            Subsidies apply to residential connections. The Delhi state subsidy and GBI apply to Delhi
+            Subsidies apply to residential connections. The Delhi state subsidy applies to Delhi
             connections only (BSES, TPDDL or NDMC); Haryana homes get the central PM Surya Ghar subsidy.
           </p>
         </div>

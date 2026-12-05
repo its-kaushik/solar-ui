@@ -120,17 +120,6 @@ export default function CalculatorResults({ input, result }: CalculatorResultsPr
               {formatCurrency(result.monthlySavings)}
             </p>
           </div>
-          {result.annualGBI > 0 && (
-            <div className="rounded-xl bg-secondary/5 p-4">
-              <p className="text-xs font-semibold uppercase tracking-wider text-secondary-light">
-                GBI Income/Year
-              </p>
-              <p className="mt-1 font-heading text-2xl font-bold text-text">
-                {formatCurrency(result.annualGBI)}
-              </p>
-              <p className="mt-0.5 text-xs text-text-light">For 5 years</p>
-            </div>
-          )}
           <div className="rounded-xl bg-primary/5 p-4">
             <p className="text-xs font-semibold uppercase tracking-wider text-primary">
               Payback Period

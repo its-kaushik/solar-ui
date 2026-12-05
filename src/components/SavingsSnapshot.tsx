@@ -1,11 +1,21 @@
-import { TrendingUp, Zap, IndianRupee, Sun } from 'lucide-react';
+import { Wallet, Zap, IndianRupee, Sun } from 'lucide-react';
 import CTAButton from './CTAButton';
+import { pricePackages, priceAfterSubsidy, subsidyFor } from '@/data/pricing';
+import { formatCurrency } from '@/lib/format';
+
+// A Delhi 3 kW on-grid home, from the published price list (src/data/pricing.ts).
+// Savings: 360 units/month × ₹7 (Delhi tariff, same assumption as the calculator). No GBI —
+// it was discontinued for new homes by the Delhi Solar Policy Second Amendment (Sept 2026).
+const pkg = pricePackages.find((p) => p.id === '3kw-on-grid')!;
+const annualSavings = pkg.sizeKW * 120 * 12 * 7;
+const yourCost = priceAfterSubsidy(pkg, 'delhi');
+const paybackMonths = Math.round(yourCost / (annualSavings / 12));
 
 const stats = [
-  { icon: IndianRupee, label: 'Subsidy (Central + State)', value: 'Up to Rs 1,56,000' },
-  { icon: Zap, label: 'Annual Bill Savings', value: '~Rs 50,000/yr' },
-  { icon: TrendingUp, label: 'GBI Income (5 years)', value: 'Rs 3/unit' },
-  { icon: Sun, label: 'Payback Period', value: '~1 Year' },
+  { icon: IndianRupee, label: 'Subsidy (Central + State)', value: `Up to ${formatCurrency(subsidyFor(pkg, 'delhi'))}` },
+  { icon: Wallet, label: 'Your Cost After Subsidy', value: `~${formatCurrency(yourCost)}` },
+  { icon: Zap, label: 'Annual Bill Savings', value: `~${formatCurrency(Math.round(annualSavings / 1000) * 1000)}/yr` },
+  { icon: Sun, label: 'Payback Period', value: `~${paybackMonths} months` },
 ];
 
 export default function SavingsSnapshot() {
@@ -15,10 +25,10 @@ export default function SavingsSnapshot() {
         {/* Header */}
         <div className="bg-primary px-6 py-5 text-center">
           <h3 className="font-heading text-xl font-bold text-text-inverse sm:text-2xl">
-            A typical 3KW system saves you
+            A typical 3KW system in Delhi saves you
           </h3>
           <p className="mt-1 text-3xl font-bold text-secondary sm:text-4xl">
-            ~Rs 50,000/year
+            ~{formatCurrency(Math.round(annualSavings / 1000) * 1000)}/year
           </p>
           <p className="mt-1 text-sm text-gray-300">on electricity bills</p>
         </div>
