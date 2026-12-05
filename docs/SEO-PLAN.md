@@ -239,7 +239,7 @@ Rule: **every page must have real proof behind it** (an office, a photographed p
 | Delhi page: one section per DISCOM with the areas it serves; each location page names its own DISCOM ✅ done (Delhi hub DISCOM table) | Code |
 | **Delhi Solar Policy 2.0 explainer** ("Free 3 kW solar in Delhi: who qualifies, the 400-unit rule, how to apply"). A trending, high-intent search since Sept 2026, and an ideal LLM-citable page. **Plan (Dec 2026): Step B below.** | Code |
 | ~~Hindi subsidy page~~ — dropped (decision 5 Dec 2026) | — |
-| 2 blog posts a month, mixing price questions ("5kW solar price Delhi"), anxiety questions (roof leak, AC, cleaning) and local topics (TPDDL net metering, DHBVN process, farmhouse solar) | Code + You |
+| 2 blog posts a month, mixing price questions ("5kW solar price Delhi"), anxiety questions (roof leak, AC, cleaning) and local topics (TPDDL net metering, DHBVN process, farmhouse solar) | Code + You  🔄 Dec 2026: `/blog/5kw-solar-panel-price-delhi-2026` and `/blog/does-rooftop-solar-cause-roof-leaks` (branch `blog/5kw-price-and-roof-leaks`). Next ideas: cleaning, AC on solar, farmhouse solar. |
 | Each new case study → a project-list entry, GBP post and location-page update | You → Code |
 
 #### Policy content plan (agreed 5 Dec 2026) — order A → D → B → C
@@ -328,7 +328,7 @@ Rule: **every page must have real proof behind it** (an office, a photographed p
 
 | # | Task | Added |
 |---|---|---|
-| 1 | Search Console: request indexing for `/`, `/pricing`, `/service-areas` and each area page, `/services/solar-pergola`, `/subsidy-guide`, `/subsidy-guide/delhi-state-subsidy`, `/subsidy-guide/dcr-solar-panels`, `/blog/tpddl-net-metering-process-delhi`, `/blog/dhbvn-net-metering-gurgaon-faridabad`, `/blog/bses-net-metering-process-delhi`; resubmit the sitemap | Phases 1–2, Steps A–C |
+| 1 | Search Console: request indexing for `/`, `/pricing`, `/service-areas` and each area page, `/services/solar-pergola`, `/subsidy-guide`, `/subsidy-guide/delhi-state-subsidy`, `/subsidy-guide/dcr-solar-panels`, `/blog/tpddl-net-metering-process-delhi`, `/blog/dhbvn-net-metering-gurgaon-faridabad`, `/blog/bses-net-metering-process-delhi`, `/blog/5kw-solar-panel-price-delhi-2026`, `/blog/does-rooftop-solar-cause-roof-leaks`; resubmit the sitemap | Phases 1–2, Steps A–C |
 | 2 | GA4: mark `generate_lead` as a key event | Phase 1b |
 | 3 | Leads Sheet: add `branch`, `page`, `landingPage`, `campaign` columns | Phase 1b |
 | 4 | Spot-check on a phone: homepage savings panel, calculator (no GBI card), Faridabad on-grid vs hybrid table | Steps A, D |

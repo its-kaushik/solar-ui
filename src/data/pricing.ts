@@ -4,6 +4,11 @@ import { calculateCentralSubsidy, calculateStateSubsidy } from '@/lib/calculator
 // ⚠️ Haryana prices are valid until 31 Dec 2026 only: from that date net metering requires
 // DCR panels, so Haryana prices must be updated in January 2027 (see docs/SEO-PLAN.md §9).
 // Internal note: do NOT publish any explanation of the Delhi/Haryana price difference.
+// Prices are also written out by hand in: src/content/blog/3kw-solar-panel-price-delhi-2026.mdx,
+// src/content/blog/5kw-solar-panel-price-delhi-2026.mdx, src/content/blog/delhi-solar-savings-guide.mdx,
+// src/content/blog/on-grid-vs-off-grid-vs-hybrid.mdx, the /pricing meta description and the Faridabad/Gurgaon FAQs
+// in src/data/service-areas.ts.
+// Update those too when prices change.
 
 export type PriceRegion = 'delhi' | 'haryana';
 
