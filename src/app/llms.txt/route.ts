@@ -1,7 +1,13 @@
 import { delhiOffice, faridabadOffice, openingHours, allDiscomsLabel } from '@/data/offices';
 import { getAllPosts } from '@/lib/blog';
 import { formatCurrency } from '@/lib/format';
-import { PRICE_DATE_LABEL, priceAfterSubsidy, pricePackages } from '@/data/pricing';
+import {
+  PRICE_DATE_LABEL,
+  faridabadHybrid5kW,
+  faridabadHybridSubsidy,
+  priceAfterSubsidy,
+  pricePackages,
+} from '@/data/pricing';
 import { CALLBACK_PROMISE, ENTITY_STATEMENT, LEGAL_NAME, SITE_URL, founder } from '@/lib/site';
 
 export const dynamic = 'force-static';
@@ -23,7 +29,10 @@ export function GET() {
           priceAfterSubsidy(p, 'haryana')
         )} after subsidy)`
     )
-    .join('\n');
+    .join('\n') +
+    `\n- ${faridabadHybrid5kW.name} (${faridabadHybrid5kW.battery}), Faridabad only: ${formatCurrency(
+      faridabadHybrid5kW.price
+    )} (about ${formatCurrency(faridabadHybrid5kW.price - faridabadHybridSubsidy)} after subsidy)`;
 
   const body = `# Raytrix Energy
 

@@ -38,6 +38,8 @@ export interface ServiceArea {
   areaServedNames?: string[];
   /** Which DISCOM serves which part of the area (Delhi hub). */
   discomTable?: { discom: string; areas: string }[];
+  /** Show the 5 kW on-grid vs hybrid worked example (Faridabad only: the hybrid price is Haryana-only). */
+  hybridComparison?: boolean;
   /** Unique sections, rendered after the subsidy block. */
   sections?: ServiceAreaSection[];
   /** Related local pages. */
@@ -95,6 +97,7 @@ export const serviceAreas: ServiceArea[] = [
     ],
     mapQuery: faridabadOffice.mapQuery,
     office: faridabadOffice,
+    hybridComparison: true,
     faqs: [
       {
         q: 'Do you have an office in Faridabad?',
@@ -110,7 +113,11 @@ export const serviceAreas: ServiceArea[] = [
       },
       {
         q: 'How much does a solar system cost in Faridabad?',
-        a: 'Our 3 kW on-grid system for Faridabad homes starts at ₹1,80,000 including GST (December 2026) — about ₹1,02,000 after the ₹78,000 central subsidy. A 5 kW system starts at ₹2,60,000. Your exact price depends on your roof, so we confirm it after a free site survey, and we can help arrange a solar loan for the balance. All sizes are listed on our pricing page.',
+        a: 'Our 3 kW on-grid system for Faridabad homes starts at ₹1,80,000 including GST (December 2026) — about ₹1,02,000 after the ₹78,000 central subsidy. A 5 kW system starts at ₹2,60,000, or ₹4,25,000 as a hybrid with a Deye 5 kWh lithium battery for power cuts. Your exact price depends on your roof, so we confirm it after a free site survey, and we can help arrange a solar loan for the balance. All sizes are listed on our pricing page.',
+      },
+      {
+        q: 'Should I choose an on-grid or a hybrid solar system in Faridabad?',
+        a: 'Choose on-grid if power cuts are rare where you live: it costs less and pays back fastest. Choose hybrid if cuts are common, or if you already run an inverter and battery. An on-grid system switches off during a DHBVN power cut for safety, while a hybrid keeps your chosen circuits running from its battery. A 5 kW on-grid system is ₹2,60,000 and a 5 kW hybrid with a Deye 5 kWh lithium battery is ₹4,25,000 (GST included, December 2026), and both get the same ₹78,000 subsidy. The battery runs fans, lights, Wi-Fi and the fridge for about 8 hours.',
       },
       {
         q: 'Which areas of Faridabad do you cover?',

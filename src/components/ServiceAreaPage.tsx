@@ -8,6 +8,7 @@ import ProjectCard from '@/components/ProjectCard';
 import TestimonialCard from '@/components/TestimonialCard';
 import GoogleRating from '@/components/GoogleRating';
 import FAQSection from '@/components/FAQSection';
+import OnGridVsHybrid from '@/components/OnGridVsHybrid';
 import type { ServiceArea } from '@/data/service-areas';
 import { SCHEMA_IDS, CALLBACK_PROMISE } from '@/lib/site';
 import { whatsappHref, whatsappMessageForCity } from '@/lib/whatsapp';
@@ -220,6 +221,8 @@ export default function ServiceAreaPage({ area }: { area: ServiceArea }) {
           </div>
         </SectionWrapper>
       ))}
+
+      {area.hybridComparison && <OnGridVsHybrid />}
 
       {/* Prices for this region (from src/data/pricing.ts) */}
       <SectionWrapper className="bg-bg-white">
