@@ -37,7 +37,8 @@ export interface ServiceArea {
   /** schema.org areaServed names (Place); defaults to the city. */
   areaServedNames?: string[];
   /** Which DISCOM serves which part of the area (Delhi hub). */
-  discomTable?: { discom: string; areas: string }[];
+  /** DISCOMs and their areas; `guide` links that DISCOM's net-metering guide. */
+  discomTable?: { discom: string; areas: string; guide?: string }[];
   /** Show the 5 kW on-grid vs hybrid worked example (Faridabad only: the hybrid price is Haryana-only). */
   hybridComparison?: boolean;
   /** Unique sections, rendered after the subsidy block. */
@@ -93,11 +94,28 @@ export const serviceAreas: ServiceArea[] = [
     ],
     subsidyNote: [
       'Faridabad homeowners are eligible for the central PM Surya Ghar Muft Bijli Yojana subsidy of up to ₹78,000 for a 3 kW or larger residential system — ₹30,000 per kW for the first 2 kW plus ₹18,000 for the third kW. This is a national scheme and applies in Haryana exactly as it does elsewhere in India; the application is filed on the national portal with DHBVN as your DISCOM.',
-      'One honest clarification: the additional Delhi state subsidy (up to ₹78,000) applies only to Delhi connections (BSES, TPDDL or NDMC), not in Haryana. So a Faridabad home qualifies for up to ₹78,000 central subsidy rather than the ₹1,56,000 combined figure quoted for Delhi. (BPL households using under 2,400 units a year may get an extra ₹50,000 from the Haryana government.) We confirm the exact amount for your system upfront — no surprises.',
+      'One honest clarification: the additional Delhi state subsidy (up to ₹78,000) applies only to Delhi connections (BSES, TPDDL or NDMC), not in Haryana. So a Faridabad home qualifies for up to ₹78,000 central subsidy rather than the ₹1,56,000 combined figure quoted for Delhi. (Low-income families with a family income of up to ₹3 lakh in Haryana’s Family ID, using under 2,400 units a year and with a sanctioned load of up to 2 kW, may get up to ₹50,000 extra from the Haryana government.) We confirm the exact amount for your system upfront — no surprises.',
     ],
     mapQuery: faridabadOffice.mapQuery,
     office: faridabadOffice,
     hybridComparison: true,
+    related: [
+      {
+        label: 'DHBVN net metering, step by step',
+        href: '/blog/dhbvn-net-metering-gurgaon-faridabad',
+        text: 'The two-portal application, HERC timelines, fees and documents.',
+      },
+      {
+        label: 'Solar in Gurgaon',
+        href: '/service-areas/gurgaon',
+        text: 'Our DLF Phase 1 solar pergola and larger Gurgaon homes.',
+      },
+      {
+        label: 'Haryana solar prices',
+        href: '/pricing#haryana',
+        text: 'Starting prices before and after subsidy, GST included.',
+      },
+    ],
     faqs: [
       {
         q: 'Do you have an office in Faridabad?',
@@ -105,7 +123,7 @@ export const serviceAreas: ServiceArea[] = [
       },
       {
         q: 'Do I get a solar subsidy in Faridabad?',
-        a: 'Yes. Faridabad homes qualify for the central PM Surya Ghar subsidy of up to ₹78,000 for a 3 kW or larger residential system. The Delhi state subsidy is Delhi-only, so for most homes the benefit here is the central subsidy of up to ₹78,000. BPL households using under 2,400 units a year may get an extra ₹50,000 from the Haryana government.',
+        a: 'Yes. Faridabad homes qualify for the central PM Surya Ghar subsidy of up to ₹78,000 for a 3 kW or larger residential system. The Delhi state subsidy is Delhi-only, so for most homes the benefit here is the central subsidy of up to ₹78,000. Low-income families with a family income of up to ₹3 lakh in Haryana’s Family ID, using under 2,400 units a year and with a sanctioned load of up to 2 kW, may get up to ₹50,000 extra from the Haryana government.',
       },
       {
         q: 'Which DISCOM handles net metering in Faridabad?',
@@ -125,7 +143,7 @@ export const serviceAreas: ServiceArea[] = [
       },
       {
         q: 'How long does the whole process take?',
-        a: 'The physical installation usually takes 1–2 days. Net metering and DHBVN approval typically follow over a few weeks, and the subsidy is credited to your bank account about 45 days after commissioning and net metering.',
+        a: 'The physical installation usually takes 1–2 days. Home systems up to 10 kW need no DHBVN feasibility study, and DHBVN must inspect within 7 days of the work completion report before fitting the net meter. The subsidy is credited to your bank account about 45 days after commissioning and net metering.',
       },
     ],
   },
@@ -185,6 +203,11 @@ export const serviceAreas: ServiceArea[] = [
     ],
     related: [
       {
+        label: 'DHBVN net metering, step by step',
+        href: '/blog/dhbvn-net-metering-gurgaon-faridabad',
+        text: 'The two-portal application, HERC timelines, fees and documents.',
+      },
+      {
         label: 'Solar pergolas',
         href: '/services/solar-pergola',
         text: 'Raised solar structures that keep your terrace usable, like our DLF Phase 1 project.',
@@ -197,13 +220,13 @@ export const serviceAreas: ServiceArea[] = [
     ],
     subsidyNote: [
       'Gurgaon homeowners are eligible for the central PM Surya Ghar Muft Bijli Yojana subsidy of up to ₹78,000 for a 3 kW or larger residential system — ₹30,000 per kW for the first 2 kW plus ₹18,000 for the third kW. It is a national scheme, filed on the national portal with DHBVN as your DISCOM, and applies in Haryana just as it does across India.',
-      'To be clear: because Gurgaon is in Haryana and not served by a Delhi DISCOM, the extra Delhi state subsidy does not apply — your home qualifies for up to ₹78,000 central subsidy, not the ₹1,56,000 Delhi figure. (BPL households using under 2,400 units a year may get an extra ₹50,000 from the Haryana government.) We confirm the exact amount for your roof before you commit.',
+      'To be clear: because Gurgaon is in Haryana and not served by a Delhi DISCOM, the extra Delhi state subsidy does not apply — your home qualifies for up to ₹78,000 central subsidy, not the ₹1,56,000 Delhi figure. (Low-income families with a family income of up to ₹3 lakh in Haryana’s Family ID, using under 2,400 units a year and with a sanctioned load of up to 2 kW, may get up to ₹50,000 extra from the Haryana government.) We confirm the exact amount for your roof before you commit.',
     ],
     mapQuery: 'Gurgaon, Haryana',
     faqs: [
       {
         q: 'Do I get a solar subsidy in Gurgaon?',
-        a: 'Yes. Gurgaon (Gurugram) homes qualify for the central PM Surya Ghar subsidy of up to ₹78,000 for a 3 kW or larger residential system. The Delhi state subsidy is Delhi-only and does not apply in Haryana, so for most homes the benefit is the central subsidy of up to ₹78,000. BPL households using under 2,400 units a year may get an extra ₹50,000 from the Haryana government.',
+        a: 'Yes. Gurgaon (Gurugram) homes qualify for the central PM Surya Ghar subsidy of up to ₹78,000 for a 3 kW or larger residential system. The Delhi state subsidy is Delhi-only and does not apply in Haryana, so for most homes the benefit is the central subsidy of up to ₹78,000. Low-income families with a family income of up to ₹3 lakh in Haryana’s Family ID, using under 2,400 units a year and with a sanctioned load of up to 2 kW, may get up to ₹50,000 extra from the Haryana government.',
       },
       {
         q: 'Which DISCOM handles net metering in Gurgaon?',
@@ -219,7 +242,7 @@ export const serviceAreas: ServiceArea[] = [
       },
       {
         q: 'How long does the whole process take?',
-        a: 'Installation itself is usually 1–2 days. Net metering and DHBVN approval follow over a few weeks, and the subsidy is credited to your bank account about 45 days after commissioning and net metering.',
+        a: 'Installation itself is usually 1–2 days. Home systems up to 10 kW need no DHBVN feasibility study, and DHBVN must inspect within 7 days of the work completion report before fitting the net meter. The subsidy is credited to your bank account about 45 days after commissioning and net metering.',
       },
     ],
   },
@@ -274,14 +297,17 @@ export const serviceAreas: ServiceArea[] = [
     discomTable: [
       {
         discom: 'BSES Rajdhani (BRPL)',
+        guide: '/blog/bses-net-metering-process-delhi',
         areas: 'South and West Delhi: Saket, Greater Kailash, Vasant Kunj, Chhatarpur, Sangam Vihar, Dwarka, Janakpuri, Najafgarh',
       },
       {
         discom: 'BSES Yamuna (BYPL)',
+        guide: '/blog/bses-net-metering-process-delhi',
         areas: 'East and Central Delhi: Mayur Vihar, Preet Vihar, Laxmi Nagar, Shahdara, Chandni Chowk',
       },
       {
         discom: 'Tata Power-DDL (TPDDL)',
+        guide: '/blog/tpddl-net-metering-process-delhi',
         areas: 'North and North-West Delhi: Rohini, Pitampura, Model Town, Shalimar Bagh, Narela',
       },
       {
@@ -346,7 +372,7 @@ export const serviceAreas: ServiceArea[] = [
       },
       {
         q: 'How long does the whole process take?',
-        a: 'Installation itself usually takes 1–2 days. Net metering approval and the meter change follow over a few weeks, and the subsidy is credited to your bank account about 45 days after commissioning and net metering.',
+        a: 'Installation itself usually takes 1–2 days. For home systems up to 10 kW, DERC’s July 2026 rules give the DISCOM 10 days from the online acknowledgement to inspect, fit the net meter and connect you, and the subsidy is credited to your bank account about 45 days after commissioning and net metering.',
       },
     ],
   },

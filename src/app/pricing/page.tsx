@@ -147,7 +147,7 @@ function RegionSection({ region }: { region: PriceRegion }) {
         </table>
         {region === 'haryana' && (
           <p className="mt-3 text-xs text-text-light">
-            BPL households using under 2,400 units a year may get an extra ₹50,000 from the Haryana government —
+            Low-income families with a family income of up to ₹3 lakh in Haryana’s Family ID, using under 2,400 units a year and with a sanctioned load of up to 2 kW, may get up to ₹50,000 extra from the Haryana government —
             we check this for you during the survey.
           </p>
         )}

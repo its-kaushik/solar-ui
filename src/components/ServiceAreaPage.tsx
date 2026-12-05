@@ -188,7 +188,17 @@ export default function ServiceAreaPage({ area }: { area: ServiceArea }) {
                 {area.discomTable.map((row) => (
                   <tr key={row.discom} className="border-b border-gray-100 align-top">
                     <td className="py-3 pr-4 font-semibold whitespace-nowrap text-text">{row.discom}</td>
-                    <td className="py-3 text-text-light">{row.areas}</td>
+                    <td className="py-3 text-text-light">
+                      {row.areas}
+                      {row.guide && (
+                        <Link
+                          href={row.guide}
+                          className="mt-1 flex items-center gap-1 text-xs font-semibold text-primary hover:text-primary-light"
+                        >
+                          Net metering guide <ArrowRight className="h-3 w-3" />
+                        </Link>
+                      )}
+                    </td>
                   </tr>
                 ))}
               </tbody>
