@@ -76,7 +76,7 @@ The customer pays the full price at installation; the subsidy is credited about 
 - [Farmhouse solar in Chhatarpur](${SITE_URL}/service-areas/chhatarpur-farmhouses): large and hybrid systems for Chhatarpur, Sainik Farms, Sultanpur and Westend Greens farmhouses; subsidy on domestic connections
 - [Solar in Faridabad](${SITE_URL}/service-areas/faridabad): DHBVN net metering, local office in Sector 37
 - [Solar in Gurgaon](${SITE_URL}/service-areas/gurgaon): DHBVN net metering, DLF Phase 1 pergola project
-- [Subsidy guide](${SITE_URL}/subsidy-guide), [PM Surya Ghar](${SITE_URL}/subsidy-guide/pm-surya-ghar), [Delhi state subsidy](${SITE_URL}/subsidy-guide/delhi-state-subsidy), [How to apply](${SITE_URL}/subsidy-guide/how-to-apply)
+- [Subsidy guide](${SITE_URL}/subsidy-guide), [PM Surya Ghar](${SITE_URL}/subsidy-guide/pm-surya-ghar), [Delhi Solar Policy 2026](${SITE_URL}/subsidy-guide/delhi-state-subsidy) (state subsidy ₹26,000/kW up to ₹78,000; free solar up to 3 kW for homes using up to 400 units; GBI ended for new homes; sourced from the 17 Sept 2026 gazette), [How to apply](${SITE_URL}/subsidy-guide/how-to-apply)
 - [Solar savings calculator](${SITE_URL}/solar-calculator)
 - [Contact](${SITE_URL}/contact)
 
