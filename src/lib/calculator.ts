@@ -24,12 +24,10 @@ const CONSTANTS = {
     MAX_CAPACITY_KW: 3,
   },
 
-  // Generation-Based Incentive (GBI) — Delhi only
-  GBI: {
-    RATE_UPTO_3KW: 3,    // Rs per kWh
-    RATE_3_TO_10KW: 2,    // Rs per kWh
-    DURATION_YEARS: 5,
-  },
+  // No Generation-Based Incentive (GBI): the Delhi Solar Energy Policy 2023 (Second Amendment,
+  // 17 Sept 2026, clause 4.4.1) discontinued GBI for new domestic installations and moved its value
+  // into the state capital subsidy above. GBI continues only for commercial/industrial consumers,
+  // which the calculator does not model (they get a quote instead).
 
   // Average domestic tariff per unit that solar offsets, by state.
   // Delhi: DERC tariffs are uniform across BSES Rajdhani, BSES Yamuna, TPDDL and NDMC (~₹7/unit weighted).
@@ -82,22 +80,6 @@ export function calculateStateSubsidy(
   return cappedSize * CONSTANTS.STATE_SUBSIDY.RATE_PER_KW;
 }
 
-export function calculateGBI(
-  systemSizeKW: number,
-  area: 'south-delhi' | 'faridabad' | 'gurgaon'
-): number {
-  if (area !== 'south-delhi') return 0;
-
-  const annualGeneration = systemSizeKW * CONSTANTS.UNITS_PER_KW_PER_MONTH * 12;
-
-  const ratePerKWh =
-    systemSizeKW <= 3
-      ? CONSTANTS.GBI.RATE_UPTO_3KW
-      : CONSTANTS.GBI.RATE_3_TO_10KW;
-
-  return annualGeneration * ratePerKWh;
-}
-
 export function calculate(input: CalculatorInput): CalculatorResult {
   const systemSizeKW = calculateSystemSize(input.monthlyUnits);
 
@@ -119,16 +101,10 @@ export function calculate(input: CalculatorInput): CalculatorResult {
   const monthlySavings = monthlyGeneration * CONSTANTS.ELECTRICITY_RATE_BY_AREA[input.area];
   const annualSavings = monthlySavings * 12;
 
-  const annualGBI = calculateGBI(systemSizeKW, input.area);
+  const paybackYearsMin = annualSavings > 0 ? netCostMin / annualSavings : 0;
+  const paybackYearsMax = annualSavings > 0 ? netCostMax / annualSavings : 0;
 
-  const totalAnnualBenefit = annualSavings + annualGBI;
-  const paybackYearsMin = totalAnnualBenefit > 0 ? netCostMin / totalAnnualBenefit : 0;
-  const paybackYearsMax = totalAnnualBenefit > 0 ? netCostMax / totalAnnualBenefit : 0;
-
-  const totalSavings25Years =
-    annualSavings * CONSTANTS.PANEL_LIFESPAN_YEARS +
-    annualGBI * CONSTANTS.GBI.DURATION_YEARS -
-    netCostMin;
+  const totalSavings25Years = annualSavings * CONSTANTS.PANEL_LIFESPAN_YEARS - netCostMin;
 
   return {
     systemSizeKW,
@@ -141,7 +117,6 @@ export function calculate(input: CalculatorInput): CalculatorResult {
     netCostMax,
     monthlyGeneration,
     monthlySavings,
-    annualGBI,
     paybackYearsMin: Math.round(paybackYearsMin * 10) / 10,
     paybackYearsMax: Math.round(paybackYearsMax * 10) / 10,
     totalSavings25Years,

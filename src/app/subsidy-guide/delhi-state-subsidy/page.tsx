@@ -8,14 +8,14 @@ import SectionHeading from '@/components/SectionHeading';
 import CTAButton from '@/components/CTAButton';
 
 export const metadata: Metadata = {
-  title: 'Delhi State Solar Subsidy & GBI',
+  title: 'Delhi State Solar Subsidy (2026): Up to ₹78,000',
   alternates: { canonical: '/subsidy-guide/delhi-state-subsidy' },
   description:
-    'Delhi state solar subsidy: up to Rs 78,000 for a 3KW home system, on top of the central Rs 78,000. Plus Generation-Based Incentive (GBI) of Rs 2-3 per kWh for 5 years. Complete guide.',
+    'Delhi state solar subsidy for homes: ₹26,000 per kW up to 3 kW (up to ₹78,000), on top of the central ₹78,000. GBI has ended for new home installations. Updated for the September 2026 policy amendment.',
   openGraph: {
-    title: 'Delhi State Solar Subsidy & GBI — Raytrix Energy',
+    title: 'Delhi State Solar Subsidy (2026) — Raytrix Energy',
     description:
-      'Delhi state solar subsidy: up to Rs 78,000 for a 3KW home system, on top of the central Rs 78,000. Plus Generation-Based Incentive (GBI) of Rs 2-3 per kWh for 5 years. Complete guide.',
+      'Delhi state solar subsidy for homes: ₹26,000 per kW up to 3 kW (up to ₹78,000), on top of the central ₹78,000. GBI has ended for new home installations.',
     type: 'website',
     siteName: 'Raytrix Energy',
     locale: 'en_IN',
@@ -38,7 +38,7 @@ export default function DelhiStateSubsidyPage() {
           <Breadcrumbs items={[{ label: 'Subsidy Guide', href: '/subsidy-guide' }, { label: 'Delhi State Subsidy' }]} />
           <p className="text-sm font-semibold uppercase tracking-wider text-secondary">Delhi Government</p>
           <h1 className="mt-2 font-heading text-3xl font-bold text-text-inverse sm:text-4xl">
-            Delhi State Subsidy & GBI
+            Delhi State Solar Subsidy
           </h1>
           <p className="mx-auto mt-3 max-w-2xl text-base text-gray-300 sm:text-lg">
             Additional subsidies and incentives from the Delhi state government — on top of the central subsidy.
@@ -75,7 +75,7 @@ export default function DelhiStateSubsidyPage() {
             </table>
           </div>
           <p className="mt-4 text-xs text-text-light">
-            Approved by the Delhi Cabinet in September 2026 under the amended Delhi Solar Energy Policy. State subsidy is available for residential consumers of every Delhi DISCOM — BSES Rajdhani, BSES Yamuna, Tata Power-DDL (TPDDL) and NDMC — and is stackable with the central PM Surya Ghar subsidy.
+            ₹26,000 per kW up to 3 kW, under the Delhi Solar Energy Policy 2023 (Second Amendment), notified on 17 September 2026. Nothing extra above 3 kW, and total central + state subsidy can never exceed the system cost. Available to residential consumers of every Delhi DISCOM — BSES Rajdhani, BSES Yamuna, Tata Power-DDL (TPDDL) and NDMC — and stackable with the central PM Surya Ghar subsidy.
           </p>
         </div>
       </SectionWrapper>
@@ -103,52 +103,34 @@ export default function DelhiStateSubsidyPage() {
         </div>
       </SectionWrapper>
 
-      {/* GBI */}
+      {/* GBI — discontinued for new homes (Second Amendment, clause 4.4.1) */}
       <SectionWrapper>
         <SectionHeading
-          title="Generation-Based Incentive (GBI)"
-          subtitle="Earn money for every unit of solar power you generate."
+          title="What Happened to the Generation-Based Incentive (GBI)?"
+          subtitle="It ended for new home installations in September 2026."
         />
-        <div className="mx-auto max-w-2xl">
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm">
-              <thead>
-                <tr className="border-b border-gray-200">
-                  <th className="py-3 pr-4 font-heading font-bold text-text">System Size</th>
-                  <th className="py-3 pr-4 font-heading font-bold text-text">GBI Rate</th>
-                  <th className="py-3 font-heading font-bold text-text">Duration</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr className="border-b border-gray-100">
-                  <td className="py-3 pr-4 font-medium text-text">Up to 3 KW</td>
-                  <td className="py-3 pr-4 font-semibold text-accent">Rs 3/kWh</td>
-                  <td className="py-3 text-text-light">5 years</td>
-                </tr>
-                <tr>
-                  <td className="py-3 pr-4 font-medium text-text">3 KW to 10 KW</td>
-                  <td className="py-3 pr-4 font-semibold text-accent">Rs 2/kWh</td>
-                  <td className="py-3 text-text-light">5 years</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          {/* GBI calculation example */}
-          <div className="mt-6 rounded-2xl bg-accent/5 border border-accent/20 p-5">
-            <h3 className="font-heading text-base font-bold text-text">Example: 3KW System GBI Income</h3>
-            <div className="mt-3 space-y-1 text-sm text-text-light">
-              <p>Monthly generation: 3 KW x 120 units/KW = <span className="font-semibold text-text">360 units</span></p>
-              <p>Monthly GBI: 360 x Rs 3 = <span className="font-semibold text-text">Rs 1,080/month</span></p>
-              <p>Annual GBI: <span className="font-semibold text-text">Rs 12,960/year</span></p>
-              <p>5-year total GBI: <span className="font-semibold text-primary">Rs 64,800</span></p>
-            </div>
-          </div>
-
-          <div className="mt-4 space-y-2 text-sm text-text-light">
-            <p><span className="font-semibold text-text">How it works:</span> GBI amount is first adjusted against your monthly electricity bill. Any surplus is deposited directly into your bank account by the DISCOM.</p>
-            <p><span className="font-semibold text-text">Eligibility:</span> Domestic, commercial, and industrial consumers are all eligible for GBI.</p>
-          </div>
+        <div className="mx-auto max-w-2xl space-y-3 text-sm leading-relaxed text-text-light sm:text-base">
+          <p>
+            Delhi used to pay homes ₹2–3 for every unit of solar power generated, for five years. The Delhi Solar
+            Energy Policy 2023 (Second Amendment), notified on 17 September 2026, <span className="font-semibold text-text">discontinued GBI for new domestic installations</span> and moved its value upfront into the larger state capital subsidy of up to ₹78,000.
+          </p>
+          <ul className="list-disc space-y-1 pl-5">
+            <li>Homes that installed before the amendment keep receiving GBI as before.</li>
+            <li>Commercial and industrial consumers remain eligible for GBI for five years.</li>
+            <li>New housing society installations also get the value upfront, as capital subsidy, instead of GBI.</li>
+          </ul>
+          <p className="text-xs">
+            Source:{' '}
+            <a
+              href="https://solar.delhi.gov.in/public/assets/solar/delhi_solar_energy_policy_2023_second_amendment.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-primary hover:text-primary-light"
+            >
+              Delhi Solar Energy Policy 2023 (Second Amendment), clause 4.4.1
+            </a>
+            , Department of Power, GNCTD.
+          </p>
         </div>
       </SectionWrapper>
 
@@ -156,7 +138,7 @@ export default function DelhiStateSubsidyPage() {
       <SectionWrapper className="bg-bg-white">
         <SectionHeading
           title="Other Delhi Solar Benefits"
-          subtitle="Beyond subsidies and GBI, Delhi offers several additional advantages."
+          subtitle="Beyond the subsidy, Delhi offers several additional advantages."
         />
         <div className="mx-auto max-w-2xl space-y-3">
           {otherBenefits.map((benefit) => (
@@ -182,8 +164,8 @@ export default function DelhiStateSubsidyPage() {
             a: 'Yes. The PM Surya Ghar (central) and Delhi state subsidy are separate schemes and can be combined. For a 3KW system, you can get up to Rs 78,000 + Rs 78,000 = Rs 1,56,000 total.',
           },
           {
-            q: 'How is the GBI amount credited?',
-            a: 'The Generation-Based Incentive is first adjusted against your monthly electricity bill. Any surplus after bill adjustment is deposited directly into your bank account by the DISCOM.',
+            q: 'Do new solar homes in Delhi still get GBI?',
+            a: 'No. The September 2026 policy amendment discontinued the Generation-Based Incentive for new home installations and moved its value into the state capital subsidy of up to ₹78,000. Homes that installed earlier keep receiving GBI, and commercial and industrial consumers remain eligible.',
           },
           {
             q: 'How long does Delhi state subsidy disbursement take?',

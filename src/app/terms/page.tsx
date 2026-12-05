@@ -60,13 +60,13 @@ export default function TermsPage() {
 
           <h2>4. Subsidy & Financial Information</h2>
           <p>
-            All subsidy amounts, Generation-Based Incentive (GBI) rates, and financial estimates
+            All subsidy amounts, incentive rates, and financial estimates
             mentioned on this website are based on current government policies and are subject to
             change without notice. Specifically:
           </p>
           <ul>
             <li>PM Surya Ghar subsidy amounts are determined by the central government and may be revised</li>
-            <li>Delhi state subsidy and GBI rates are subject to the Delhi government&apos;s solar policy</li>
+            <li>Delhi state subsidy and any Generation-Based Incentive (GBI) are subject to the Delhi government&apos;s solar policy (GBI was discontinued for new residential installations from 17 September 2026)</li>
             <li>Savings estimates from the solar calculator are approximate and depend on actual site conditions, electricity consumption patterns, roof orientation, shading, and other factors</li>
             <li>Subsidy disbursement timelines are indicative and depend on government processing</li>
           </ul>

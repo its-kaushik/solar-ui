@@ -180,7 +180,7 @@ const homeFaqs = [
   },
   {
     q: 'How long until I recover my investment?',
-    a: 'With the combined central and Delhi government subsidy of up to Rs 1,56,000, most Delhi homeowners recover their share of the cost within about a year. In Faridabad and Gurgaon, where most homes get only the central subsidy (up to Rs 78,000), payback is about 3–4 years. The panels we install carry a 30-year warranty, so you get decades of nearly free power after payback.',
+    a: 'With the combined central and Delhi government subsidy of up to Rs 1,56,000, most Delhi homeowners recover their share of the cost in about 15 months. In Faridabad and Gurgaon, where most homes get only the central subsidy (up to Rs 78,000), payback is about 3–4 years. The panels we install carry a 30-year warranty, so you get decades of nearly free power after payback.',
   },
 ];
 

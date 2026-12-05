@@ -11,11 +11,11 @@ export const metadata: Metadata = {
   title: 'Solar Subsidy Guide — Delhi',
   alternates: { canonical: '/subsidy-guide' },
   description:
-    'Complete guide to solar panel subsidies in Delhi. PM Surya Ghar Yojana (up to Rs 78,000), Delhi state subsidy (up to Rs 78,000), and Generation-Based Incentive (Rs 3/kWh).',
+    'Complete guide to solar panel subsidies in Delhi: PM Surya Ghar Yojana (up to ₹78,000) plus the Delhi state subsidy (up to ₹78,000), up to ₹1,56,000 for a 3 kW home. Updated for the September 2026 policy amendment.',
   openGraph: {
     title: 'Solar Subsidy Guide — Delhi — Raytrix Energy',
     description:
-      'Complete guide to solar panel subsidies in Delhi. PM Surya Ghar Yojana (up to Rs 78,000), Delhi state subsidy (up to Rs 78,000), and Generation-Based Incentive (Rs 3/kWh).',
+      'PM Surya Ghar (up to ₹78,000) plus the Delhi state subsidy (up to ₹78,000): up to ₹1,56,000 for a 3 kW home in Delhi.',
     type: 'website',
     siteName: 'Raytrix Energy',
     locale: 'en_IN',
@@ -43,10 +43,10 @@ const subsidyCards = [
   },
   {
     icon: Zap,
-    title: 'Generation-Based Incentive (GBI)',
-    subtitle: 'Delhi Government',
-    amount: 'Rs 2-3 per kWh for 5 years',
-    description: 'Earn money for every unit of solar power you generate. Credited to your bank account.',
+    title: 'Combined for Delhi Homes',
+    subtitle: 'Central + Delhi Government',
+    amount: 'Up to Rs 1,56,000',
+    description: 'For a 3KW+ home system on a Delhi connection. (The old per-unit GBI ended for new home installations in September 2026; its value was added to the state subsidy.)',
     href: '/subsidy-guide/delhi-state-subsidy',
     color: 'bg-accent/10 text-accent',
   },
