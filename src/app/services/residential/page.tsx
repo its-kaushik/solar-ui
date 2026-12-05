@@ -1,3 +1,4 @@
+import { SCHEMA_IDS } from '@/lib/site';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Breadcrumbs from '@/components/Breadcrumbs';
@@ -74,12 +75,13 @@ const installationScope = [
   'Complete subsidy paperwork assistance',
 ];
 
+// Manufacturer warranties and our own service cover are listed separately (confirmed Dec 2026).
 const warranties = [
-  { component: 'Solar Panels', duration: '25-year performance warranty', provider: 'Manufacturer' },
-  { component: 'Inverters', duration: '5 to 10-year warranty', provider: 'Manufacturer' },
-  { component: 'Batteries', duration: '5 to 10-year warranty', provider: 'Manufacturer' },
+  { component: 'Solar Panels (Adani / Waaree TOPCon)', duration: '30-year warranty', provider: 'Manufacturer' },
+  { component: 'Inverter', duration: '10-year warranty', provider: 'Manufacturer' },
+  { component: 'Battery (hybrid systems)', duration: '5 or 10-year warranty, depending on model', provider: 'Manufacturer' },
   { component: 'Mounting Structure', duration: '10-year warranty', provider: 'Manufacturer' },
-  { component: 'Workmanship', duration: '5-year free maintenance (3 visits/year)', provider: 'Raytrix Energy' },
+  { component: 'Maintenance (AMC)', duration: '5 years included — 3 visits a year: cleaning, health check, inverter & earthing inspection', provider: 'Raytrix Energy' },
 ];
 
 export default function ResidentialSolarPage() {
@@ -92,7 +94,7 @@ export default function ResidentialSolarPage() {
             '@context': 'https://schema.org',
             '@type': 'Service',
             name: 'Residential Solar Installation',
-            provider: { '@type': 'Organization', name: 'Raytrix Energy (OPC) Private Limited' },
+            provider: { '@id': SCHEMA_IDS.organization },
             areaServed: ['Delhi', 'Faridabad', 'Gurgaon'],
             serviceType: 'Solar Panel Installation',
           }),
@@ -215,7 +217,7 @@ export default function ResidentialSolarPage() {
             </table>
           </div>
           <p className="mt-4 text-xs text-text-light">
-            Exact warranty durations for inverters and batteries depend on the specific make/model selected. Details will be shared during the quotation stage.
+            Battery warranty depends on the model you choose. The exact make, model and warranty for every component are written into your quotation.
           </p>
         </div>
       </SectionWrapper>
@@ -228,7 +230,7 @@ export default function ResidentialSolarPage() {
             Eligible for Government Subsidy
           </h2>
           <p className="mt-2 text-sm text-text-light sm:text-base">
-            Residential on-grid systems in Delhi are eligible for up to{' '}
+            Residential on-grid and hybrid systems in Delhi are eligible for up to{' '}
             <span className="font-bold text-primary">Rs 1,56,000</span> in combined central and state subsidies.
             We handle the complete application process on your behalf.
           </p>
@@ -264,7 +266,7 @@ export default function ResidentialSolarPage() {
           },
           {
             q: 'How long do solar panels last?',
-            a: 'Solar panels come with a 25-year performance warranty and can last 30+ years. Inverters typically last 10–15 years. We provide 5 years of free maintenance with every installation.',
+            a: 'The Adani and Waaree TOPCon panels we install carry a 30-year warranty, and inverters a 10-year warranty. Batteries on hybrid systems carry a 5 or 10-year warranty depending on the model. Every installation includes 5 years of free maintenance (3 visits a year).',
           },
         ]}
       />

@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { CheckCircle2, Loader2, Mail, MessageCircle, Send } from 'lucide-react';
 import type { CalculatorInput, CalculatorResult } from '@/types';
-import { trackCalculatorCTA } from '@/lib/analytics';
+import { getAttribution, trackCalculatorCTA, trackLead } from '@/lib/analytics';
 import { formatCurrency } from '@/lib/format';
 
 interface CalculatorLeadCaptureProps {
@@ -76,12 +76,17 @@ export default function CalculatorLeadCapture({ input, result }: CalculatorLeadC
           location: AREA_LABELS[input.area],
           message: `Solar calculator: wants exact price by email. ${summary.join(' · ')}`,
           source: 'calculator',
+          page: window.location.pathname,
+          landingPage: getAttribution()?.landingPage,
+          campaign: getAttribution()?.campaign,
+          city: input.area === 'south-delhi' ? 'delhi' : input.area,
         }),
       });
 
       if (res.ok) {
         setStatus('success');
         trackCalculatorCTA(result.systemSizeKW, 'email');
+        trackLead('calculator_email', input.propertyType);
       } else {
         setStatus('error');
       }

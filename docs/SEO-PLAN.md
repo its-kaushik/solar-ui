@@ -160,28 +160,28 @@ Also done in Phase 0: canonicals on every page, schema `hasMap` → real GBP lin
 
 | Item | Owner | Status |
 |---|---|---|
-| About page: cropped founder photo, story, B.Tech CSE (MRIIRS), "personally oversees every installation", in-house team (no names), entity statement | Code (photo ready) | ⬜ |
-| Blog bylines and Person author schema | Code | ⬜ |
+| About page: cropped founder photo, story, B.Tech CSE (MRIIRS), "personally oversees every installation", in-house team (no names), entity statement | Code | ✅ |
+| Blog bylines and Person author schema | Code | ✅ |
 | `/our-work` rebuilt: 3 case-study pages (`/our-work/[slug]`) + the review-backed project list | Code (needs photos) | ⬜ |
 | Sitewide schema, linked by `@id`: Organization + 2 LocalBusiness locations. Add `founder`, `geo`, `openingHoursSpecification`, `areaServed` (localities), `knowsAbout`, a `hasCredential`-style empanelment statement and `sameAs` (GBP, directories, socials). | Code | ⬜ |
 | `alternates.canonical` on every page | Code | ✅ (Phase 0) |
 | Apex → www redirect: **307 → 308** (Vercel → Domains) | You | ⬜ |
 | Bing Webmaster Tools: verify the site and submit the sitemap. Turn on IndexNow. (Important for ChatGPT.) | You | ⬜ |
 | Google Search Console: submit the sitemap and check coverage (already verified) | You | 🟡 |
-| `llms.txt` with the entity statement + key page links (cheap; low but non-zero value) | Code | ⬜ |
+| `llms.txt`, generated from site data (`src/app/llms.txt/route.ts`) | Code | ✅ |
 | Schema `hasMap` → the **actual GBP listing URLs** for both offices | Code | ✅ (Phase 0) |
 
 ### Phase 1b: the enquiry path (from the GPT review: turn existing visitors into survey requests)
 
 | Item | Owner | Status |
 |---|---|---|
-| **Survey button directly below the H1** on city pages. On mobile, the Faridabad survey link currently starts about 5,800 px down the page (about 7 screens). | Code | ⬜ |
-| **Pass the city into `/contact`** (`/contact?city=faridabad&type=residential`) and prefill the form. Replace the "e.g., Saket" placeholder with "Your sector / locality". | Code | ⬜ |
-| **City-specific WhatsApp prefill**, e.g. "I'm considering solar for my home in Faridabad. My sector is __." | Code | ⬜ |
-| Say **when the callback will happen**, next to the form (e.g. "We call back within 2 hours, 9 AM–10 PM, all 7 days") | You decide → Code | ⬜ |
-| Homepage: link to the city pages near the top (today the Faridabad link is only in the footer) | Code | ⬜ |
-| **Analytics:** fire `click_to_call` on **every** phone link (the `trackCallClick` helper exists but nothing calls it); fire `whatsapp_click` on every WhatsApp link (today only the floating button tracks it); fire `generate_lead` once on successful form submit and mark it as a GA4 key event. Record page path, branch and button location. **Never** send names, phone numbers or message text to analytics. | Code | ⬜ |
-| Separate manufacturer, workmanship and service (maintenance) warranties; show the maintenance terms beside the quote | Code + You | ⬜ |
+| **Survey button directly below the H1** on city pages | Code | ✅ |
+| **Pass the city into `/contact`** (`/contact?city=faridabad&type=residential#form`) and prefill the form; new placeholder | Code | ✅ |
+| **City-specific WhatsApp prefill** (city pages, floating button, mobile bar) | Code | ✅ |
+| Callback promise next to every form: "within 30 minutes, 9 AM–10 PM, all 7 days" | Code | ✅ |
+| Homepage: links to the city pages under the hero | Code | ✅ |
+| **Analytics:** `click_to_call` + `whatsapp_click` on every link (one delegated listener, `ContactTracking`), `generate_lead` on contact + calculator-email success; page path, branch, link location; no personal data. Leads now carry branch, page, first landing page and UTM campaign to the email + Sheet. **You:** mark `generate_lead` as a key event in GA4; add `branch`, `page`, `landingPage`, `campaign` columns to the Sheet. | Code ✅ / You ⬜ | 🟡 |
+| Separate manufacturer warranties (panels 30 y, inverter 10 y, battery 5/10 y) from our 5-year AMC | Code | ✅ |
 
 ### Phase 2: location and service pages
 

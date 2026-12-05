@@ -9,6 +9,7 @@ import WhatsAppButton from '@/components/WhatsAppButton';
 import CallButton from '@/components/CallButton';
 import SocialLinks from '@/components/SocialLinks';
 import { offices, openingHours } from '@/data/offices';
+import { CALLBACK_PROMISE } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Contact Us — Free Solar Consultation',
@@ -71,8 +72,8 @@ export default function ContactPage() {
         <div className="mx-auto max-w-5xl">
           <div className="grid gap-8 lg:grid-cols-5">
             {/* Form — takes 3 columns */}
-            <div className="lg:col-span-3">
-              <SectionHeading title="Send Us a Message" />
+            <div id="form" className="scroll-mt-24 lg:col-span-3">
+              <SectionHeading title="Book a Free Site Survey" subtitle={CALLBACK_PROMISE} />
               <ContactForm />
             </div>
 

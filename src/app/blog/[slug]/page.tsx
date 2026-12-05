@@ -1,4 +1,7 @@
 import { notFound } from 'next/navigation';
+import Image from 'next/image';
+import Link from 'next/link';
+import { SCHEMA_IDS, SITE_URL, founder } from '@/lib/site';
 import type { Metadata } from 'next';
 import { Clock, Calendar } from 'lucide-react';
 import Breadcrumbs from '@/components/Breadcrumbs';
@@ -57,17 +60,14 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     datePublished: post.date,
     dateModified: post.updated || post.date,
     author: {
-      '@type': 'Organization',
-      name: 'Raytrix Energy (OPC) Private Limited',
+      '@type': 'Person',
+      '@id': SCHEMA_IDS.founder,
+      name: founder.name,
+      jobTitle: founder.role,
+      url: `${SITE_URL}/about#founder`,
     },
-    publisher: {
-      '@type': 'Organization',
-      name: 'Raytrix Energy (OPC) Private Limited',
-      logo: {
-        '@type': 'ImageObject',
-        url: 'https://www.raytrixenergy.com/brand/logo-stacked.png',
-      },
-    },
+    publisher: { '@id': SCHEMA_IDS.organization },
+    inLanguage: 'en-IN',
   };
 
   return (
@@ -99,6 +99,21 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               {post.readTime}
             </span>
           </div>
+          <Link
+            href="/about#founder"
+            className="mt-4 inline-flex items-center gap-3 text-sm text-gray-200 hover:text-white"
+          >
+            <Image
+              src={founder.photo}
+              alt={founder.name}
+              width={36}
+              height={36}
+              className="h-9 w-9 rounded-full object-cover"
+            />
+            <span>
+              By <span className="font-semibold text-white">{founder.name}</span>, {founder.role}
+            </span>
+          </Link>
           {post.tags.length > 0 && (
             <div className="mt-3 flex flex-wrap gap-2">
               {post.tags.map((tag) => (

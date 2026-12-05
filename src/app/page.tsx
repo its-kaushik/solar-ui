@@ -24,15 +24,7 @@ import {
 } from 'lucide-react';
 
 import SocialLinks from '@/components/SocialLinks';
-import {
-  allDiscomsLabel,
-  delhiOffice,
-  faridabadOffice,
-  geoCoordinates,
-  offices,
-  openingHoursSchema,
-  postalAddress,
-} from '@/data/offices';
+import { allDiscomsLabel, offices } from '@/data/offices';
 import HeroSection from '@/components/HeroSection';
 import SubsidyStrip from '@/components/SubsidyStrip';
 import SectionWrapper from '@/components/SectionWrapper';
@@ -187,7 +179,7 @@ const homeFaqs = [
   },
   {
     q: 'How long until I recover my investment?',
-    a: 'With the combined central and Delhi government subsidy of up to Rs 1,56,000, most Delhi homeowners recover their share of the cost within about a year. In Faridabad and Gurgaon, where most homes get only the central subsidy (up to Rs 78,000), payback is about 3–4 years. Panels are warranted for 25 years, so you get two decades or more of nearly free power after payback.',
+    a: 'With the combined central and Delhi government subsidy of up to Rs 1,56,000, most Delhi homeowners recover their share of the cost within about a year. In Faridabad and Gurgaon, where most homes get only the central subsidy (up to Rs 78,000), payback is about 3–4 years. The panels we install carry a 30-year warranty, so you get decades of nearly free power after payback.',
   },
 ];
 
@@ -197,87 +189,6 @@ export default function HomePage() {
 
   return (
     <>
-      {/* JSON-LD Structured Data */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            '@context': 'https://schema.org',
-            '@type': 'LocalBusiness',
-            name: 'Raytrix Energy (OPC) Private Limited',
-            description: 'Rooftop solar panel installation in Delhi with government subsidy assistance.',
-            url: 'https://www.raytrixenergy.com',
-            logo: 'https://www.raytrixenergy.com/brand/logo-stacked.png',
-            image: 'https://www.raytrixenergy.com/brand/logo-stacked.png',
-            telephone: phone ? `+91${phone}` : undefined,
-            email: 'raytrixenergy@gmail.com',
-            address: postalAddress(delhiOffice),
-            geo: geoCoordinates(delhiOffice),
-            openingHoursSpecification: openingHoursSchema,
-            knowsAbout: [
-              'Rooftop solar installation',
-              'PM Surya Ghar Muft Bijli Yojana subsidy',
-              'Delhi state solar subsidy',
-              'Net metering',
-              'BSES Rajdhani net metering',
-              'BSES Yamuna net metering',
-              'Tata Power-DDL (TPDDL) net metering',
-              'NDMC net metering',
-              'DHBVN net metering',
-              'UHBVN net metering',
-              'Hybrid solar with battery backup',
-              'Solar pergola',
-            ],
-            taxID: '07AAPCR7379M1ZB',
-            identifier: {
-              '@type': 'PropertyValue',
-              propertyID: 'CIN',
-              value: 'U35105DL2026OPC465236',
-            },
-            areaServed: [
-              { '@type': 'City', name: 'Delhi' },
-              { '@type': 'City', name: 'Faridabad' },
-              { '@type': 'City', name: 'Gurgaon' },
-              { '@type': 'State', name: 'Delhi' },
-              { '@type': 'State', name: 'Haryana' },
-            ],
-            hasMap: delhiOffice.gbpUrl,
-            department: [
-              {
-                '@type': 'LocalBusiness',
-                name: 'Raytrix Energy — Faridabad Office',
-                url: 'https://www.raytrixenergy.com/service-areas/faridabad',
-                image: 'https://www.raytrixenergy.com/brand/logo-stacked.png',
-                telephone: phone ? `+91${phone}` : undefined,
-                email: 'raytrixenergy@gmail.com',
-                address: postalAddress(faridabadOffice),
-                geo: geoCoordinates(faridabadOffice),
-                openingHoursSpecification: openingHoursSchema,
-                hasMap: faridabadOffice.gbpUrl,
-              },
-            ],
-            serviceType: 'Solar Panel Installation',
-            sameAs: [
-              'https://www.instagram.com/raytrixenergy',
-              'https://www.facebook.com/raytrixenergy/',
-              'https://x.com/raytrixenergy',
-            ],
-          }),
-        }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            '@context': 'https://schema.org',
-            '@type': 'WebSite',
-            name: 'Raytrix Energy',
-            alternateName: 'Raytrix Energy (OPC) Private Limited',
-            url: 'https://www.raytrixenergy.com',
-          }),
-        }}
-      />
-
       {/* 1. Hero Section */}
       <HeroSection />
 

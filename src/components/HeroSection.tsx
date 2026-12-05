@@ -1,4 +1,5 @@
-import { Shield, Award, BadgeCheck } from 'lucide-react';
+import Link from 'next/link';
+import { Shield, Award, BadgeCheck, MapPin } from 'lucide-react';
 import CTAButton from './CTAButton';
 import GoogleRating from './GoogleRating';
 
@@ -65,6 +66,23 @@ export default function HeroSection() {
               </div>
             ))}
           </div>
+
+          {/* Local pages — linked high on the page for both visitors and crawlers */}
+          <p className="mt-6 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-sm text-gray-300">
+            <MapPin className="h-4 w-4 text-secondary" />
+            <span>Serving all of Delhi &amp; Haryana:</span>
+            <Link href="/services/residential" className="font-semibold text-white underline-offset-4 hover:underline">
+              Delhi
+            </Link>
+            <span aria-hidden="true">·</span>
+            <Link href="/service-areas/gurgaon" className="font-semibold text-white underline-offset-4 hover:underline">
+              Gurgaon
+            </Link>
+            <span aria-hidden="true">·</span>
+            <Link href="/service-areas/faridabad" className="font-semibold text-white underline-offset-4 hover:underline">
+              Faridabad
+            </Link>
+          </p>
         </div>
       </div>
     </section>
