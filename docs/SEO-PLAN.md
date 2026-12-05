@@ -258,7 +258,7 @@ Rule: **every page must have real proof behind it** (an office, a photographed p
 | **A. GBI correction** | Remove GBI promises for new homes everywhere (~20 files); calculator no longer adds GBI; homepage savings panel rebuilt from the price list (≈₹30,000/yr, ₹39,000 after subsidy, ~15-month payback); commercial GBI corrected to ₹1/unit (first 200 MW); flat-owners post: GHS rates ₹18,000 + ₹11,000/kW | ✅ built (branch `fix/delhi-gbi`) |
 | **D. Faridabad 5 kW on-grid vs hybrid** | ₹2,60,000 vs ₹4,25,000 (GST incl., Dec 2026); Deye 5 kWh lithium (~90% DoD ≈ 4.6 kWh usable); backed-up loads, runtime at 500 W / 1 kW, battery warranty; Faridabad page only (no Delhi 5 kW hybrid price) | ✅ built (branch `seo/faridabad-hybrid`): `OnGridVsHybrid` component, price in `pricing.ts` (`faridabadHybrid5kW`, not in `/pricing`), Faridabad FAQ, `llms.txt` line; on-grid/off-grid/hybrid post fixed (payback, hybrid subsidy) and linked |
 | **B. Delhi Solar Policy 2026 explainer** | Rewrite `/subsidy-guide/delhi-state-subsidy` in place: what changed and when (cite notification), the 0–200 / 201–400 / 400+ tiers, free-solar ULA scheme labelled "tender pending", "why install now with an empanelled vendor", audit the "other benefits" list and the 2–3 month disbursement line against the gazette; byline, citations, FAQ | ✅ built (branch `seo/delhi-policy-explainer`): same URL, Article schema with founder byline and citations; tiers from the Power Dept summary; three install routes (PMSG portal now / Trusteeship / ULA); honest install-now-or-wait section; 8 FAQs. Removed: the unverifiable "other Delhi benefits" list (meter, charge exemptions, fee waiver, inspection) and the "2–3 months" payout claim (the amendment gives no timeline; 2024 SOP is superseded). ULA tender status could not be confirmed on 5 Dec 2026 — page says so and links the Delhi Solar Portal. Re-check monthly. |
-| **C. DCR explainer** | New `/subsidy-guide/dcr-solar-panels`: what DCR means, ALMM List-I vs List-II, the 1 Jun 2026 rule, DCR for subsidy (cite gazette 5.8), "from January 2027 every system we install for net metering uses DCR / List-II panels" (confirmed); 31 Dec 2026 window now verified (cite the PIB release / MNRE O.M.); add "Give It Up" only once its official text is in `docs/sources/`. Target: live before 31 Dec 2026 | ⬜ |
+| **C. DCR explainer** | New `/subsidy-guide/dcr-solar-panels`: what DCR means, ALMM List-I vs List-II, the 1 Jun 2026 rule, DCR for subsidy (cite gazette 5.8), "from January 2027 every system we install for net metering uses DCR / List-II panels" (confirmed); 31 Dec 2026 window now verified (cite the PIB release / MNRE O.M.); add "Give It Up" only once its official text is in `docs/sources/`. Target: live before 31 Dec 2026 | ✅ built (branch `seo/dcr-explainer`): `/subsidy-guide/dcr-solar-panels` with Article schema, byline, terms table, List-II timeline, what it means (subsidy homes vs net metering without subsidy), how to check DCR, our commitment, 7 FAQs, sources; replaces the redundant "Combined" card on the subsidy hub; sitemap + `llms.txt`; shared `GuideByline` component |
 
 ---
 
@@ -323,6 +323,20 @@ Rule: **every page must have real proof behind it** (an office, a photographed p
 | 15 | Publish a representative dated price | `/pricing`, 3 kW article | ✅ Yes, separate Delhi and Haryana prices; price sheet to be filled (§9) |
 
 **Original planning questions are answered.** Items 11–15 come from the GPT review. Phase 0 and Phase 1 (except the case studies) can start; the case studies and Phase 2 location pages start once the photos arrive.
+
+### Your end-of-work checklist (collected as we go — do these together at the end)
+
+| # | Task | Added |
+|---|---|---|
+| 1 | Search Console: request indexing for `/`, `/pricing`, `/service-areas` and each area page, `/services/solar-pergola`, `/subsidy-guide`, `/subsidy-guide/delhi-state-subsidy`, `/subsidy-guide/dcr-solar-panels`; resubmit the sitemap | Phases 1–2, Steps A–C |
+| 2 | GA4: mark `generate_lead` as a key event | Phase 1b |
+| 3 | Leads Sheet: add `branch`, `page`, `landingPage`, `campaign` columns | Phase 1b |
+| 4 | Spot-check on a phone: homepage savings panel, calculator (no GBI card), Faridabad on-grid vs hybrid table | Steps A, D |
+| 5 | Monthly: check solar.delhi.gov.in for the ULA tender / free-solar registration, and tell Claude to update the Delhi policy page | Step B |
+| 6 | Optional: save the official PM Surya Ghar "Give It Up" notice to `docs/sources/` if you want it on the DCR page | Step C |
+| 7 | Confirm the battery datasheet's usable capacity (page assumes ~90% of 5 kWh) | Step D |
+| 8 | Phase 3: Faridabad GBP hours, UTM-tagged website links on both GBPs, Bing Webmaster Tools, directories | Phase 3 |
+| 9 | January 2027: send the all-DCR Haryana prices so `src/data/pricing.ts` can be updated | Pricing |
 
 ---
 

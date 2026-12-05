@@ -43,11 +43,11 @@ const subsidyCards = [
   },
   {
     icon: Zap,
-    title: 'Combined for Delhi Homes',
-    subtitle: 'Central + Delhi Government',
-    amount: 'Up to Rs 1,56,000',
-    description: 'For a 3KW+ home system on a Delhi connection. (The old per-unit GBI ended for new home installations in September 2026; its value was added to the state subsidy.)',
-    href: '/subsidy-guide/delhi-state-subsidy',
+    title: 'DCR Panels & ALMM List-II',
+    subtitle: 'Central Government (MNRE)',
+    amount: 'Deadline: 31 Dec 2026',
+    description: 'Why the subsidy needs Indian-made DCR panels, and what the year-end ALMM List-II deadline means for net metering.',
+    href: '/subsidy-guide/dcr-solar-panels',
     color: 'bg-accent/10 text-accent',
   },
 ];
