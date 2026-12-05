@@ -76,7 +76,7 @@ export const serviceAreas: ServiceArea[] = [
       },
       {
         q: 'How much does a solar system cost in Faridabad?',
-        a: 'It depends on your roof, system size, and component choices, so we give you an exact quote after a free site survey. The ₹78,000 central subsidy offsets a significant part of the cost, and we can help arrange a solar loan for the balance.',
+        a: 'Our 3 kW on-grid system for Faridabad homes starts at ₹1,80,000 including GST (December 2026) — about ₹1,02,000 after the ₹78,000 central subsidy. A 5 kW system starts at ₹2,60,000. Your exact price depends on your roof, so we confirm it after a free site survey, and we can help arrange a solar loan for the balance. All sizes are listed on our pricing page.',
       },
       {
         q: 'Which areas of Faridabad do you cover?',
@@ -131,7 +131,7 @@ export const serviceAreas: ServiceArea[] = [
       },
       {
         q: 'How much does a solar system cost in Gurgaon?',
-        a: 'Cost depends on your roof, system size, and components, so we provide an exact quote after a free site survey. The ₹78,000 central subsidy covers a significant share, and we can help arrange a solar loan for the balance.',
+        a: 'Our 3 kW on-grid system for Gurgaon homes starts at ₹1,80,000 including GST (December 2026) — about ₹1,02,000 after the ₹78,000 central subsidy. A 5 kW system starts at ₹2,60,000 and a 10 kW system at ₹3,80,000. Solar pergolas are quoted after a site survey. We confirm your exact price after a free site survey and can help arrange a solar loan for the balance.',
       },
       {
         q: 'Which areas of Gurgaon do you cover?',

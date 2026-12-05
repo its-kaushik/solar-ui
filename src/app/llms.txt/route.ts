@@ -1,5 +1,7 @@
 import { delhiOffice, faridabadOffice, openingHours, allDiscomsLabel } from '@/data/offices';
 import { getAllPosts } from '@/lib/blog';
+import { formatCurrency } from '@/lib/format';
+import { PRICE_DATE_LABEL, priceAfterSubsidy, pricePackages } from '@/data/pricing';
 import { CALLBACK_PROMISE, ENTITY_STATEMENT, LEGAL_NAME, SITE_URL, founder } from '@/lib/site';
 
 export const dynamic = 'force-static';
@@ -10,6 +12,17 @@ export function GET() {
   const phone = process.env.NEXT_PUBLIC_PHONE_NUMBER;
   const posts = getAllPosts()
     .map((p) => `- [${p.title}](${SITE_URL}/blog/${p.slug}): ${p.excerpt}`)
+    .join('\n');
+
+  const prices = pricePackages
+    .map(
+      (p) =>
+        `- ${p.name}${p.battery ? ` (${p.battery})` : ''}: Delhi ${formatCurrency(p.prices.delhi)} (about ${formatCurrency(
+          priceAfterSubsidy(p, 'delhi')
+        )} after subsidy) · Haryana ${formatCurrency(p.prices.haryana)} (about ${formatCurrency(
+          priceAfterSubsidy(p, 'haryana')
+        )} after subsidy)`
+    )
     .join('\n');
 
   const body = `# Raytrix Energy
@@ -32,10 +45,17 @@ export function GET() {
 - Equipment: Adani or Waaree TOPCon bifacial panels (30-year warranty); inverters with a 10-year warranty; hybrid batteries with a 5 or 10-year warranty
 - Included with every installation: structure, Polycab wiring, AC and DC earthing, lightning arrester, net metering, subsidy paperwork, 5 years of free maintenance (3 visits a year)
 
+## Prices (${PRICE_DATE_LABEL}, GST included, starting prices — exact quote after a free site survey)
+
+${prices}
+
+The customer pays the full price at installation; the subsidy is credited about 45 days after commissioning. Solar pergolas are quoted after a site survey. Full details: ${SITE_URL}/pricing
+
 ## Main pages
 
 - [Home](${SITE_URL}/): rooftop solar installation in Delhi & Haryana
 - [About & founder](${SITE_URL}/about): company story, founder, credentials
+- [Pricing](${SITE_URL}/pricing): 3 kW, 5 kW and 10 kW prices for Delhi and Haryana, before and after subsidy
 - [Residential solar](${SITE_URL}/services/residential): on-grid, hybrid and off-grid systems for homes
 - [Commercial solar](${SITE_URL}/services/commercial)
 - [Maintenance & AMC](${SITE_URL}/services/maintenance)

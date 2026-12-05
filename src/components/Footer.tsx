@@ -11,6 +11,7 @@ const footerLinks = {
       { label: 'Residential Solar', href: '/services/residential' },
       { label: 'Commercial Solar', href: '/services/commercial' },
       { label: 'Maintenance & AMC', href: '/services/maintenance' },
+      { label: 'Solar Pricing', href: '/pricing' },
     ],
   },
   subsidy: {
