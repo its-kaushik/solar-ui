@@ -60,6 +60,8 @@ The customer pays the full price at installation; the subsidy is credited about 
 - [Commercial solar](${SITE_URL}/services/commercial)
 - [Maintenance & AMC](${SITE_URL}/services/maintenance)
 - [Our work](${SITE_URL}/our-work): real installations and verified Google reviews
+- [Solar in Delhi](${SITE_URL}/service-areas/delhi): all four Delhi DISCOMs, up to ₹1,56,000 subsidy, Sangam Vihar and Jharoda Kalan projects
+- [Farmhouse solar in Chhatarpur](${SITE_URL}/service-areas/chhatarpur-farmhouses): large and hybrid systems for Chhatarpur, Sainik Farms, Sultanpur and Westend Greens farmhouses; subsidy on domestic connections
 - [Solar in Faridabad](${SITE_URL}/service-areas/faridabad): DHBVN net metering, local office in Sector 37
 - [Solar in Gurgaon](${SITE_URL}/service-areas/gurgaon): DHBVN net metering, DLF Phase 1 pergola project
 - [Subsidy guide](${SITE_URL}/subsidy-guide), [PM Surya Ghar](${SITE_URL}/subsidy-guide/pm-surya-ghar), [Delhi state subsidy](${SITE_URL}/subsidy-guide/delhi-state-subsidy), [How to apply](${SITE_URL}/subsidy-guide/how-to-apply)

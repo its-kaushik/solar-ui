@@ -2,6 +2,8 @@
 const CITY_MESSAGES: Record<string, string> = {
   faridabad: "Hi, I'm considering rooftop solar for my home in Faridabad. My sector is: ",
   gurgaon: "Hi, I'm considering rooftop solar for my home in Gurgaon. My sector/locality is: ",
+  delhi: "Hi, I'm considering rooftop solar for my home in Delhi. My locality is: ",
+  'chhatarpur-farmhouses': "Hi, I'm considering solar for my farmhouse. It is in: ",
 };
 
 export const DEFAULT_WHATSAPP_MESSAGE =

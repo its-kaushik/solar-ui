@@ -71,7 +71,7 @@ export default function HeroSection() {
           <p className="mt-6 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-sm text-gray-300">
             <MapPin className="h-4 w-4 text-secondary" />
             <span>Serving all of Delhi &amp; Haryana:</span>
-            <Link href="/services/residential" className="font-semibold text-white underline-offset-4 hover:underline">
+            <Link href="/service-areas/delhi" className="font-semibold text-white underline-offset-4 hover:underline">
               Delhi
             </Link>
             <span aria-hidden="true">·</span>

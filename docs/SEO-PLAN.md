@@ -190,9 +190,9 @@ Rule: **every page must have real proof behind it** (an office, a photographed p
 | Page | Backed by | Main search terms |
 |---|---|---|
 | `/service-areas` hub (currently 404) | Links to every area | solar installer Delhi NCR |
-| `/service-areas/delhi` | All Delhi DISCOMs, HQ, all Delhi projects | solar panel installation Delhi, PM Surya Ghar vendor Delhi |
+| `/service-areas/delhi` ✅ drafted (Dec 2026): DISCOM-by-area table, Delhi prices, both Delhi projects, 4 Delhi reviews | All Delhi DISCOMs, HQ, all Delhi projects | solar panel installation Delhi, PM Surya Ghar vendor Delhi |
 | `/service-areas/south-delhi` | HQ in Sangam Vihar; Sangam Vihar case study; South Ex and Saket reviews | solar installation South Delhi, GK, Saket, Vasant Vihar, Defence Colony |
-| `/service-areas/chhatarpur-farmhouses` | **Dera Mandi 6 kW farmhouse review**; proximity to HQ | solar for farmhouse Delhi, Chhatarpur farms, Sainik Farms, Sultanpur, Westend Greens |
+| `/service-areas/chhatarpur-farmhouses` ✅ drafted (Dec 2026): domestic-connection subsidy rule, farmhouse planning (3-phase, battery, elevated structures), Delhi prices | **Dera Mandi 6 kW farmhouse review**; proximity to HQ | solar for farmhouse Delhi, Chhatarpur farms, Sainik Farms, Sultanpur, Westend Greens |
 | `/service-areas/west-delhi` (Najafgarh) | **Jharoda Kalan 15 kW case study** | solar installation Najafgarh, Dwarka, Jharoda Kalan |
 | `/service-areas/gurgaon` (rebuild) | **DLF Phase 1 pergola case study**; Nirvana Country review | solar installation Gurgaon, DLF Phase 1, Golf Course Road |
 | `/service-areas/faridabad` (strengthen) | Staffed Sector 37 office; MRIIRS connection | solar installation Faridabad, sector-cluster terms, Ballabgarh, **Palwal** |
