@@ -154,7 +154,7 @@ export default function MaintenancePage() {
               <div className="flex items-start gap-3">
                 <CheckCircle className="mt-0.5 h-5 w-5 flex-shrink-0 text-accent" />
                 <p className="text-sm text-text">
-                  <span className="font-semibold">Manufacturer warranty continues</span> — Panel performance warranty (25 years) and inverter warranty (5-10 years) are independent of our AMC.
+                  <span className="font-semibold">Manufacturer warranty continues</span> — Panel warranty (30 years) and inverter warranty (10 years) are independent of our AMC.
                 </p>
               </div>
             </div>

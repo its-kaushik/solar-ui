@@ -1,20 +1,58 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 import { Send, Loader2 } from 'lucide-react';
-import { trackFormSubmit } from '@/lib/analytics';
+import { getAttribution, trackLead } from '@/lib/analytics';
+import { CALLBACK_PROMISE } from '@/lib/site';
+
+/** ?city=<slug> from a city page pre-fills the location so the visitor only adds their sector. */
+const CITY_PREFILL: Record<string, string> = {
+  faridabad: 'Faridabad, Haryana — Sector ',
+  gurgaon: 'Gurgaon, Haryana — ',
+  delhi: 'Delhi — ',
+};
 
 interface ContactFormProps {
   compact?: boolean;
 }
 
-export default function ContactForm({ compact = false }: ContactFormProps) {
+const noopSubscribe = () => () => {};
+
+/** Reads a query param on the client; null during SSR/hydration (no Suspense boundary needed). */
+function useQueryParam(name: string): string | null {
+  return useSyncExternalStore(
+    noopSubscribe,
+    () => new URLSearchParams(window.location.search).get(name),
+    () => null
+  );
+}
+
+export default function ContactForm(props: ContactFormProps) {
+  const city = useQueryParam('city');
+  const type = useQueryParam('type');
+  const citySlug = city && CITY_PREFILL[city] ? city : undefined;
+  // Remount with pre-filled initial state once the URL is known on the client.
+  return (
+    <ContactFormFields
+      key={citySlug ?? 'default'}
+      {...props}
+      citySlug={citySlug}
+      propertyTypeParam={type}
+    />
+  );
+}
+
+function ContactFormFields({
+  compact = false,
+  citySlug,
+  propertyTypeParam,
+}: ContactFormProps & { citySlug?: string; propertyTypeParam: string | null }) {
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
     email: '',
-    propertyType: '',
-    location: '',
+    propertyType: citySlug ? (propertyTypeParam === 'commercial' ? 'commercial' : 'residential') : '',
+    location: citySlug ? CITY_PREFILL[citySlug] : '',
     monthlyBill: '',
     message: '',
     website: '', // honeypot
@@ -47,12 +85,17 @@ export default function ContactForm({ compact = false }: ContactFormProps) {
           location: formData.location,
           monthlyBill: formData.monthlyBill || undefined,
           message: formData.message || undefined,
+          // Lead attribution (no personal data): page submitted from, first landing page, UTM campaign.
+          page: window.location.pathname,
+          landingPage: getAttribution()?.landingPage,
+          campaign: getAttribution()?.campaign,
+          city: citySlug,
         }),
       });
 
       if (res.ok) {
         setStatus('success');
-        trackFormSubmit(formData.propertyType, formData.location);
+        trackLead('contact', formData.propertyType);
         setFormData({ name: '', phone: '', email: '', propertyType: '', location: '', monthlyBill: '', message: '', website: '' });
       } else {
         setStatus('error');
@@ -67,7 +110,7 @@ export default function ContactForm({ compact = false }: ContactFormProps) {
       <div className="rounded-2xl bg-accent/10 p-6 text-center">
         <p className="font-heading text-lg font-bold text-accent">Thank you!</p>
         <p className="mt-2 text-sm text-text-light">
-          We&apos;ll call you back within 30 minutes (9 AM–10 PM, all 7 days).
+          {CALLBACK_PROMISE}
         </p>
       </div>
     );
@@ -173,7 +216,7 @@ export default function ContactForm({ compact = false }: ContactFormProps) {
             minLength={3}
             value={formData.location}
             onChange={handleChange}
-            placeholder="e.g., Saket, South Delhi"
+            placeholder="Your locality or sector, e.g. Sector 37, Faridabad"
             className="h-12 w-full rounded-xl border border-gray-300 bg-bg-white px-4 text-base text-text transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
           />
         </div>
@@ -234,6 +277,7 @@ export default function ContactForm({ compact = false }: ContactFormProps) {
           </>
         )}
       </button>
+      <p className="text-xs text-text-light">{CALLBACK_PROMISE}</p>
 
       {status === 'error' && (
         <p className="text-sm text-red-500">

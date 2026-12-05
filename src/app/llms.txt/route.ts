@@ -1,0 +1,57 @@
+import { delhiOffice, faridabadOffice, openingHours, allDiscomsLabel } from '@/data/offices';
+import { getAllPosts } from '@/lib/blog';
+import { CALLBACK_PROMISE, ENTITY_STATEMENT, LEGAL_NAME, SITE_URL, founder } from '@/lib/site';
+
+export const dynamic = 'force-static';
+
+// llms.txt (https://llmstxt.org): a plain-markdown summary for AI assistants.
+// Built from the same data as the site so every fact stays consistent with the pages.
+export function GET() {
+  const phone = process.env.NEXT_PUBLIC_PHONE_NUMBER;
+  const posts = getAllPosts()
+    .map((p) => `- [${p.title}](${SITE_URL}/blog/${p.slug}): ${p.excerpt}`)
+    .join('\n');
+
+  const body = `# Raytrix Energy
+
+> ${ENTITY_STATEMENT}
+
+## Key facts
+
+- Legal name: ${LEGAL_NAME} (CIN U35105DL2026OPC465236, GSTIN 07AAPCR7379M1ZB)
+- Founder & Director: ${founder.name} — ${founder.educationShort}. ${founder.oversight}
+- Delhi office: ${delhiOffice.fullAddress} (Google Maps: ${delhiOffice.mapsUrl})
+- Faridabad office: ${faridabadOffice.fullAddress} (Google Maps: ${faridabadOffice.mapsUrl})
+- Hours: ${openingHours.label}, both offices${phone ? `\n- Phone / WhatsApp: +91 ${phone}` : ''}
+- Email: raytrixenergy@gmail.com
+- Callback: ${CALLBACK_PROMISE}
+- Empanelment: PM Surya Ghar Muft Bijli Yojana vendor for Delhi and Haryana
+- Net metering handled with: ${allDiscomsLabel}
+- Service area: all of Delhi and Haryana, including South Delhi, Najafgarh, Gurugram (Gurgaon), Faridabad and Palwal
+- Subsidy (residential, 3 kW or larger): up to ₹78,000 central PM Surya Ghar subsidy everywhere; in Delhi up to ₹78,000 more from the Delhi state subsidy (up to ₹1,56,000 combined). Credited about 45 days after commissioning and net metering.
+- Equipment: Adani or Waaree TOPCon bifacial panels (30-year warranty); inverters with a 10-year warranty; hybrid batteries with a 5 or 10-year warranty
+- Included with every installation: structure, Polycab wiring, AC and DC earthing, lightning arrester, net metering, subsidy paperwork, 5 years of free maintenance (3 visits a year)
+
+## Main pages
+
+- [Home](${SITE_URL}/): rooftop solar installation in Delhi & Haryana
+- [About & founder](${SITE_URL}/about): company story, founder, credentials
+- [Residential solar](${SITE_URL}/services/residential): on-grid, hybrid and off-grid systems for homes
+- [Commercial solar](${SITE_URL}/services/commercial)
+- [Maintenance & AMC](${SITE_URL}/services/maintenance)
+- [Our work](${SITE_URL}/our-work): real installations and verified Google reviews
+- [Solar in Faridabad](${SITE_URL}/service-areas/faridabad): DHBVN net metering, local office in Sector 37
+- [Solar in Gurgaon](${SITE_URL}/service-areas/gurgaon): DHBVN net metering, DLF Phase 1 pergola project
+- [Subsidy guide](${SITE_URL}/subsidy-guide), [PM Surya Ghar](${SITE_URL}/subsidy-guide/pm-surya-ghar), [Delhi state subsidy](${SITE_URL}/subsidy-guide/delhi-state-subsidy), [How to apply](${SITE_URL}/subsidy-guide/how-to-apply)
+- [Solar savings calculator](${SITE_URL}/solar-calculator)
+- [Contact](${SITE_URL}/contact)
+
+## Guides
+
+${posts}
+`;
+
+  return new Response(body, {
+    headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+  });
+}

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { MapPin, CheckCircle, ArrowRight } from 'lucide-react';
+import { MapPin, CheckCircle, ArrowRight, MessageCircle } from 'lucide-react';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import SectionWrapper from '@/components/SectionWrapper';
 import SectionHeading from '@/components/SectionHeading';
@@ -9,7 +9,8 @@ import TestimonialCard from '@/components/TestimonialCard';
 import GoogleRating from '@/components/GoogleRating';
 import FAQSection from '@/components/FAQSection';
 import type { ServiceArea } from '@/data/service-areas';
-import { geoCoordinates, openingHoursSchema, postalAddress } from '@/data/offices';
+import { SCHEMA_IDS, CALLBACK_PROMISE } from '@/lib/site';
+import { whatsappHref, whatsappMessageForCity } from '@/lib/whatsapp';
 import { projects } from '@/data/projects';
 import { testimonials } from '@/data/testimonials';
 import { googleReviews } from '@/data/reviews';
@@ -28,6 +29,8 @@ const installationScope = [
 export default function ServiceAreaPage({ area }: { area: ServiceArea }) {
   const localProjects = projects.filter((p) => p.serviceArea === area.slug);
   const localTestimonials = testimonials.filter((t) => t.area?.includes(area.city));
+  const surveyHref = `/contact?city=${area.slug}&type=residential#form`;
+  const whatsappLink = whatsappHref(whatsappMessageForCity(area.slug));
 
   return (
     <>
@@ -38,23 +41,10 @@ export default function ServiceAreaPage({ area }: { area: ServiceArea }) {
             '@context': 'https://schema.org',
             '@type': 'Service',
             name: `Solar Panel Installation in ${area.city}`,
-            provider: area.office
-              ? {
-                  '@type': 'LocalBusiness',
-                  name: `Raytrix Energy — ${area.office.label}`,
-                  parentOrganization: {
-                    '@type': 'Organization',
-                    name: 'Raytrix Energy (OPC) Private Limited',
-                  },
-                  address: postalAddress(area.office),
-                  geo: geoCoordinates(area.office),
-                  hasMap: area.office.gbpUrl,
-                  openingHoursSpecification: openingHoursSchema,
-                }
-              : {
-                  '@type': 'Organization',
-                  name: 'Raytrix Energy (OPC) Private Limited',
-                },
+            // Entities live in the sitewide graph (layout); reference them by @id.
+            provider: {
+              '@id': area.slug === 'faridabad' ? SCHEMA_IDS.faridabadOffice : SCHEMA_IDS.organization,
+            },
             areaServed: { '@type': 'City', name: area.city },
             serviceType: 'Rooftop Solar Panel Installation',
           }),
@@ -71,6 +61,27 @@ export default function ServiceAreaPage({ area }: { area: ServiceArea }) {
           <p className="mx-auto mt-3 max-w-2xl text-base text-gray-300 sm:text-lg">
             {area.heroSubtitle}
           </p>
+          <div
+            data-track-location="hero"
+            className="mt-6 flex flex-col items-center gap-3 sm:flex-row sm:justify-center"
+          >
+            <CTAButton
+              text={`Book my free site survey in ${area.city}`}
+              href={surveyHref}
+              variant="secondary"
+              className="w-full sm:w-auto"
+            />
+            <a
+              href={whatsappLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl border border-white px-6 font-heading text-base font-semibold text-white transition-colors hover:bg-white hover:text-primary sm:w-auto"
+            >
+              <MessageCircle className="h-5 w-5" />
+              WhatsApp us your sector
+            </a>
+          </div>
+          <p className="mt-3 text-sm text-gray-300">{CALLBACK_PROMISE}</p>
           <div className="mt-6 flex justify-center">
             <GoogleRating dark />
           </div>
@@ -242,7 +253,7 @@ export default function ServiceAreaPage({ area }: { area: ServiceArea }) {
             We&apos;ll assess your roof and give you an exact quote and subsidy figure — no obligation.
           </p>
           <div className="mt-6 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
-            <CTAButton text="Book a Free Site Survey" href="/contact" />
+            <CTAButton text={`Book my free site survey in ${area.city}`} href={surveyHref} />
             <CTAButton text="See My Savings in 30 Seconds" href="/solar-calculator" variant="outline" />
           </div>
         </div>

@@ -16,7 +16,33 @@ interface ContactBody {
   monthlyBill?: string;
   message?: string;
   source?: 'calculator';
+  /** Attribution — validated below; never free text. */
+  page?: string;
+  landingPage?: string;
+  campaign?: string;
+  city?: string;
   website?: string; // honeypot
+}
+
+const SAFE_PATH = /^\/[a-z0-9\-/]{0,100}$/;
+const SAFE_TOKEN = /^[a-z0-9_\-]{1,50}$/i;
+const KNOWN_CITIES = ['delhi', 'faridabad', 'gurgaon'];
+
+/** Drop any attribution value that isn't a plain path / token, so nothing odd reaches the email or Sheet. */
+function sanitizeAttribution(body: ContactBody) {
+  if (body.page && !SAFE_PATH.test(body.page)) body.page = undefined;
+  if (body.landingPage && !SAFE_PATH.test(body.landingPage)) body.landingPage = undefined;
+  if (body.campaign && !SAFE_TOKEN.test(body.campaign)) body.campaign = undefined;
+  if (body.city && !KNOWN_CITIES.includes(body.city)) body.city = undefined;
+}
+
+/** Which office should follow up: Faridabad for Faridabad leads, Delhi for everything else. */
+function branchFor(body: ContactBody): 'Faridabad' | 'Delhi' {
+  if (body.city === 'faridabad' || body.campaign === 'gbp_faridabad') return 'Faridabad';
+  if (body.page?.startsWith('/service-areas/faridabad') || body.landingPage?.startsWith('/service-areas/faridabad')) {
+    return 'Faridabad';
+  }
+  return 'Delhi';
 }
 
 function validatePhone(phone: string): boolean {
@@ -69,6 +95,15 @@ function buildEmailHTML(body: ContactBody): string {
           <tr>
             <td style="padding: 8px 0; color: #6B7280; font-size: 14px;">Source</td>
             <td style="padding: 8px 0; font-size: 14px; text-transform: capitalize;">${body.source}</td>
+          </tr>` : ''}
+          <tr>
+            <td style="padding: 8px 0; color: #6B7280; font-size: 14px;">Branch</td>
+            <td style="padding: 8px 0; font-weight: 600; font-size: 14px;">${branchFor(body)}</td>
+          </tr>
+          ${body.landingPage || body.campaign ? `
+          <tr>
+            <td style="padding: 8px 0; color: #6B7280; font-size: 14px;">First visit</td>
+            <td style="padding: 8px 0; font-size: 14px;">${body.landingPage || ''}${body.campaign ? ` (${body.campaign})` : ''}</td>
           </tr>` : ''}
           ${body.message ? `
           <tr>
@@ -134,6 +169,7 @@ export async function POST(request: NextRequest) {
   if (body.source !== 'calculator') {
     body.source = undefined;
   }
+  sanitizeAttribution(body);
 
   try {
     // Send email notification
@@ -142,7 +178,7 @@ export async function POST(request: NextRequest) {
       await resend.emails.send({
         from: process.env.RESEND_FROM_EMAIL || 'Raytrix Energy <onboarding@resend.dev>',
         to: process.env.CONTACT_EMAIL_TO,
-        subject: `New Lead${body.source === 'calculator' ? ' (Calculator)' : ''}: ${body.name} — ${body.propertyType} — ${body.location}`,
+        subject: `[${branchFor(body)}] New Lead${body.source === 'calculator' ? ' (Calculator)' : ''}: ${body.name} — ${body.propertyType} — ${body.location}`,
         html: buildEmailHTML(body),
       });
     }
@@ -162,6 +198,10 @@ export async function POST(request: NextRequest) {
           monthlyBill: body.monthlyBill || '',
           message: body.message || '',
           source: body.source || 'contact',
+          branch: branchFor(body),
+          page: body.page || '',
+          landingPage: body.landingPage || '',
+          campaign: body.campaign || '',
           status: 'New',
         }),
       }).catch(console.error);

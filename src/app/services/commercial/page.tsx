@@ -1,3 +1,4 @@
+import { SCHEMA_IDS } from '@/lib/site';
 import type { Metadata } from 'next';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import FAQSection from '@/components/FAQSection';
@@ -80,7 +81,7 @@ export default function CommercialSolarPage() {
             '@context': 'https://schema.org',
             '@type': 'Service',
             name: 'Commercial Solar Installation',
-            provider: { '@type': 'Organization', name: 'Raytrix Energy (OPC) Private Limited' },
+            provider: { '@id': SCHEMA_IDS.organization },
             areaServed: ['Delhi', 'Faridabad', 'Gurgaon'],
             serviceType: 'Commercial Solar Panel Installation',
           }),
