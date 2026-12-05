@@ -10,7 +10,7 @@ export const projects: Project[] = [
     serviceArea: 'gurgaon',
     systemSize: '10 KW',
     systemType: 'on-grid',
-    images: [],
+    images: ['/images/projects/dlf-phase-1-solar-pergola/dlf-phase-1-solar-pergola-1.webp'],
     description:
       'An elevated solar pergola that powers the home and keeps the terrace usable underneath. DHBVN net metering handled end to end.',
   },
@@ -21,7 +21,7 @@ export const projects: Project[] = [
     serviceArea: 'delhi',
     systemSize: '15 KW (3 × 5 KW)',
     systemType: 'on-grid',
-    images: [],
+    images: ['/images/projects/jharoda-kalan-3x5kw/jharoda-kalan-3x5kw-1.webp'],
     description:
       'One family, three electricity connections, three separate 5 kW systems on a shared roof — each connection received its own subsidy. BSES Rajdhani net metering.',
   },
@@ -32,7 +32,7 @@ export const projects: Project[] = [
     serviceArea: 'delhi',
     systemSize: '3 KW',
     systemType: 'on-grid',
-    images: [],
+    images: ['/images/projects/sangam-vihar-3kw/sangam-vihar-3kw-1.webp'],
     description:
       'A rooftop system for a family home close to our Sangam Vihar office, with BSES Rajdhani net metering.',
   },
