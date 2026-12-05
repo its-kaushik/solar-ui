@@ -118,7 +118,7 @@ export const includedInEveryPrice = [
   'Galvanised mounting structure',
   'Polycab wiring',
   '3 earthings: AC earthing, DC earthing and lightning arrester',
-  'Net metering application, including the DISCOM fee',
+  'Net metering application, including any DISCOM fee',
   'Complete PM Surya Ghar (and Delhi state) subsidy paperwork',
   '5 years of free maintenance (AMC) — 3 visits a year',
 ];

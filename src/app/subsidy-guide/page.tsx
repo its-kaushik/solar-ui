@@ -145,7 +145,7 @@ export default function SubsidyGuidePage() {
           },
           {
             q: 'How long does it take to get the subsidy money?',
-            a: 'After installation and commissioning, the central subsidy (PM Surya Ghar) typically takes 2–3 months for DBT. Delhi state subsidy takes a similar timeframe. We follow up with all agencies.',
+            a: 'The central PM Surya Ghar subsidy is usually credited to your bank account about 45 days after commissioning and net metering. The Delhi state subsidy is paid by Direct Benefit Transfer; the September 2026 amendment does not publish a fixed timeline for it. We follow up with all agencies until both are paid.',
           },
         ]}
       />
