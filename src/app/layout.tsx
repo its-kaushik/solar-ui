@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Inter, Plus_Jakarta_Sans } from 'next/font/google';
+import localFont from 'next/font/local';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import WhatsAppFloatingButton from '@/components/WhatsAppFloatingButton';
@@ -9,17 +9,20 @@ import ContactTracking from '@/components/ContactTracking';
 import { siteGraph } from '@/lib/schema';
 import './globals.css';
 
-const inter = Inter({
+// Fonts are self-hosted (Latin subset, variable weight) so the build never depends on
+// Google Fonts: its newer `/l/font?kit=…&skey=…` URLs break next/font/google under Turbopack.
+// Both fonts are SIL Open Font License.
+const inter = localFont({
+  src: './fonts/inter-latin.woff2',
   variable: '--font-inter',
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
+  weight: '400 600',
   display: 'swap',
 });
 
-const plusJakarta = Plus_Jakarta_Sans({
+const plusJakarta = localFont({
+  src: './fonts/plus-jakarta-sans-latin.woff2',
   variable: '--font-plus-jakarta-sans',
-  subsets: ['latin'],
-  weight: ['600', '700', '800'],
+  weight: '600 800',
   display: 'swap',
 });
 

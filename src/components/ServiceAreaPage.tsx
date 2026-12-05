@@ -256,6 +256,13 @@ export default function ServiceAreaPage({ area }: { area: ServiceArea }) {
             <CTAButton text={`Book my free site survey in ${area.city}`} href={surveyHref} />
             <CTAButton text="See My Savings in 30 Seconds" href="/solar-calculator" variant="outline" />
           </div>
+          <Link
+            href="/pricing#haryana"
+            className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-primary hover:text-primary-light"
+          >
+            See our Haryana prices
+            <ArrowRight className="h-4 w-4" />
+          </Link>
         </div>
       </SectionWrapper>
     </>
