@@ -4,6 +4,7 @@ import SectionWrapper from '@/components/SectionWrapper';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',
+  alternates: { canonical: '/privacy-policy' },
   description:
     'Privacy policy for Raytrix Energy (OPC) Private Limited. How we collect, use, and protect your personal information.',
   openGraph: {
@@ -61,7 +62,7 @@ export default function PrivacyPolicyPage() {
           <h2>3. How We Use Your Information</h2>
           <p>The information you provide is used solely for the following purposes:</p>
           <ul>
-            <li>Responding to your inquiry within 24 hours</li>
+            <li>Responding to your inquiry</li>
             <li>Providing a solar system quote and consultation</li>
             <li>Scheduling site surveys</li>
             <li>Following up on your interest in our services</li>

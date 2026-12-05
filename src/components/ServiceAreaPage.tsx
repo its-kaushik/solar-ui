@@ -9,7 +9,7 @@ import TestimonialCard from '@/components/TestimonialCard';
 import GoogleRating from '@/components/GoogleRating';
 import FAQSection from '@/components/FAQSection';
 import type { ServiceArea } from '@/data/service-areas';
-import { postalAddress } from '@/data/offices';
+import { geoCoordinates, openingHoursSchema, postalAddress } from '@/data/offices';
 import { projects } from '@/data/projects';
 import { testimonials } from '@/data/testimonials';
 import { googleReviews } from '@/data/reviews';
@@ -19,14 +19,14 @@ const installationScope = [
   'System design and panel layout',
   'Galvanized mounting structure and panel installation',
   'Inverter, DC/AC SPD, lightning arrestor, and earthing',
-  'DHBVN net-meter application and bi-directional meter',
+  'DHBVN net-meter application and bi-directional meter (fee included)',
   'DISCOM coordination and inspection',
   'Complete PM Surya Ghar subsidy paperwork',
   '5 years free maintenance (3 visits/year)',
 ];
 
 export default function ServiceAreaPage({ area }: { area: ServiceArea }) {
-  const localProjects = projects.filter((p) => p.area.includes(area.city));
+  const localProjects = projects.filter((p) => p.serviceArea === area.slug);
   const localTestimonials = testimonials.filter((t) => t.area?.includes(area.city));
 
   return (
@@ -47,7 +47,9 @@ export default function ServiceAreaPage({ area }: { area: ServiceArea }) {
                     name: 'Raytrix Energy (OPC) Private Limited',
                   },
                   address: postalAddress(area.office),
-                  hasMap: area.office.mapsUrl,
+                  geo: geoCoordinates(area.office),
+                  hasMap: area.office.gbpUrl,
+                  openingHoursSpecification: openingHoursSchema,
                 }
               : {
                   '@type': 'Organization',

@@ -31,8 +31,14 @@ const CONSTANTS = {
     DURATION_YEARS: 5,
   },
 
-  // BSES electricity rate (weighted average)
-  AVG_ELECTRICITY_RATE: 7,
+  // Average domestic tariff per unit that solar offsets, by state.
+  // Delhi: DERC tariffs are uniform across BSES Rajdhani, BSES Yamuna, TPDDL and NDMC (~₹7/unit weighted).
+  // Haryana (DHBVN/UHBVN): HERC domestic slabs for typical 300–600 unit homes average ~₹6.5/unit (approximate).
+  ELECTRICITY_RATE_BY_AREA: {
+    'south-delhi': 7,
+    faridabad: 6.5,
+    gurgaon: 6.5,
+  } as Record<'south-delhi' | 'faridabad' | 'gurgaon', number>,
 
   // System lifespan
   PANEL_LIFESPAN_YEARS: 25,
@@ -110,7 +116,7 @@ export function calculate(input: CalculatorInput): CalculatorResult {
   const netCostMax = Math.max(0, estimatedCostMax - totalSubsidy);
 
   const monthlyGeneration = systemSizeKW * CONSTANTS.UNITS_PER_KW_PER_MONTH;
-  const monthlySavings = monthlyGeneration * CONSTANTS.AVG_ELECTRICITY_RATE;
+  const monthlySavings = monthlyGeneration * CONSTANTS.ELECTRICITY_RATE_BY_AREA[input.area];
   const annualSavings = monthlySavings * 12;
 
   const annualGBI = calculateGBI(systemSizeKW, input.area);

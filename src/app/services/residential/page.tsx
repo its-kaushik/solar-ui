@@ -16,6 +16,7 @@ import CTAButton from '@/components/CTAButton';
 
 export const metadata: Metadata = {
   title: 'Residential Solar Installation',
+  alternates: { canonical: '/services/residential' },
   description:
     'Get rooftop solar panels installed at your home in Delhi. On-Grid, Off-Grid & Hybrid systems. Up to Rs 1,56,000 in central and Delhi government subsidy. Free consultation.',
   openGraph: {
@@ -53,7 +54,7 @@ const systemTypes = [
 ];
 
 const equipment = [
-  { label: 'Solar Panels', value: 'Adani Solar, Vikram Solar' },
+  { label: 'Solar Panels', value: 'Adani or Waaree TOPCon bifacial (605–630 W)' },
   { label: 'Inverters', value: 'String, Micro, and Hybrid inverters' },
   { label: 'Batteries', value: 'Lithium-ion (Off-Grid & Hybrid)' },
   { label: 'Safety', value: 'DC SPD, AC SPD, Lightning arrestor, Earthing' },

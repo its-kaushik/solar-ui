@@ -16,6 +16,7 @@ import CTAButton from '@/components/CTAButton';
 
 export const metadata: Metadata = {
   title: 'Maintenance & AMC',
+  alternates: { canonical: '/services/maintenance' },
   description:
     'Solar panel maintenance services in Delhi. 5 years free maintenance with every installation — 3 visits/year including panel cleaning, system check, and performance monitoring.',
   openGraph: {

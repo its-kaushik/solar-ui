@@ -64,7 +64,7 @@ export default function CalculatorForm({ onCalculate }: CalculatorFormProps) {
           <p className="mt-1 text-xs text-red-500">{errors.monthlyUnits}</p>
         )}
         <p className="mt-1 text-xs text-text-light">
-          Check your BSES bill for &ldquo;Units Consumed&rdquo; in the current billing period.
+          Check your electricity bill (BSES, TPDDL, NDMC, DHBVN or UHBVN) for &ldquo;Units Consumed&rdquo; in the current billing period.
         </p>
       </div>
 
@@ -100,9 +100,9 @@ export default function CalculatorForm({ onCalculate }: CalculatorFormProps) {
           className="h-12 w-full rounded-xl border border-gray-300 bg-bg-white px-4 text-base text-text transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
         >
           <option value="">Select your area</option>
-          <option value="south-delhi">Delhi (BSES)</option>
-          <option value="faridabad">Faridabad</option>
-          <option value="gurgaon">Gurgaon</option>
+          <option value="south-delhi">Delhi (BSES / TPDDL / NDMC)</option>
+          <option value="faridabad">Faridabad (DHBVN)</option>
+          <option value="gurgaon">Gurgaon (DHBVN)</option>
         </select>
         {errors.area && (
           <p className="mt-1 text-xs text-red-500">{errors.area}</p>

@@ -24,7 +24,15 @@ import {
 } from 'lucide-react';
 
 import SocialLinks from '@/components/SocialLinks';
-import { faridabadOffice, offices, postalAddress, registeredOffice } from '@/data/offices';
+import {
+  allDiscomsLabel,
+  delhiOffice,
+  faridabadOffice,
+  geoCoordinates,
+  offices,
+  openingHoursSchema,
+  postalAddress,
+} from '@/data/offices';
 import HeroSection from '@/components/HeroSection';
 import SubsidyStrip from '@/components/SubsidyStrip';
 import SectionWrapper from '@/components/SectionWrapper';
@@ -49,7 +57,8 @@ import { getAllPosts } from '@/lib/blog';
 export const metadata: Metadata = {
   title: 'Raytrix Energy — Rooftop Solar Installation in Delhi',
   description:
-    'Get rooftop solar panels installed in Delhi with up to ₹1,56,000 government subsidy. BSES registered, MNRE enrolled. Free consultation & 5 years maintenance.',
+    'PM Surya Ghar empanelled rooftop solar installer for Delhi & Haryana. Up to ₹1,56,000 subsidy in Delhi. Net metering with BSES, TPDDL & DHBVN. 5-year AMC included.',
+  alternates: { canonical: '/' },
   openGraph: {
     title: 'Raytrix Energy — Rooftop Solar Installation in Delhi',
     description:
@@ -63,8 +72,8 @@ export const metadata: Metadata = {
 const uspItems = [
   {
     icon: Shield,
-    title: 'BSES Registered',
-    description: 'Officially registered with BSES DISCOM for net metering and subsidy projects in Delhi.',
+    title: 'PM Surya Ghar Empanelled',
+    description: `Empanelled vendor for Delhi and Haryana. We handle net metering with ${allDiscomsLabel}.`,
   },
   {
     icon: Award,
@@ -136,14 +145,14 @@ const stepItems = [
   {
     icon: Gauge,
     title: 'Net Metering & Approval',
-    description: 'We install the net meter and coordinate with BSES for grid synchronization and DISCOM inspection.',
+    description: 'We apply for net metering and coordinate with your DISCOM (BSES, TPDDL, NDMC or DHBVN) for the meter, grid synchronisation and inspection.',
     duration: '1–3 weeks',
   },
   {
     icon: FileText,
     title: 'Subsidy Application',
     description: 'We handle the complete PM Surya Ghar and Delhi state subsidy paperwork on your behalf.',
-    duration: 'Credited in 60–90 days',
+    duration: 'Credited in ~45 days',
   },
   {
     icon: Sun,
@@ -162,7 +171,7 @@ const homeFaqs = [
   },
   {
     q: 'What do I pay upfront before the subsidy arrives?',
-    a: 'You pay the full system cost at installation. The central PM Surya Ghar and Delhi government subsidies (up to Rs 1,56,000 combined in Delhi) are credited directly to your bank account, typically 60–90 days after commissioning and net-meter installation. We also help you apply for a solar loan to bridge this if needed.',
+    a: 'You pay the full system cost at installation. The central PM Surya Ghar and Delhi government subsidies (up to Rs 1,56,000 combined in Delhi) are credited directly to your bank account, about 45 days after commissioning and net-meter installation. We also help you apply for a solar loan to bridge this if needed.',
   },
   {
     q: 'Will solar panels damage or leak my roof?',
@@ -178,7 +187,7 @@ const homeFaqs = [
   },
   {
     q: 'How long until I recover my investment?',
-    a: 'With the combined central and Delhi government subsidy of up to Rs 1,56,000, most Delhi homeowners recover their share of the cost within about a year. In Faridabad and Gurgaon, where only the central subsidy applies, payback is about 3–4 years. Panels are warranted for 25 years, so you get two decades or more of nearly free power after payback.',
+    a: 'With the combined central and Delhi government subsidy of up to Rs 1,56,000, most Delhi homeowners recover their share of the cost within about a year. In Faridabad and Gurgaon, where most homes get only the central subsidy (up to Rs 78,000), payback is about 3–4 years. Panels are warranted for 25 years, so you get two decades or more of nearly free power after payback.',
   },
 ];
 
@@ -202,7 +211,23 @@ export default function HomePage() {
             image: 'https://www.raytrixenergy.com/brand/logo-stacked.png',
             telephone: phone ? `+91${phone}` : undefined,
             email: 'raytrixenergy@gmail.com',
-            address: postalAddress(registeredOffice),
+            address: postalAddress(delhiOffice),
+            geo: geoCoordinates(delhiOffice),
+            openingHoursSpecification: openingHoursSchema,
+            knowsAbout: [
+              'Rooftop solar installation',
+              'PM Surya Ghar Muft Bijli Yojana subsidy',
+              'Delhi state solar subsidy',
+              'Net metering',
+              'BSES Rajdhani net metering',
+              'BSES Yamuna net metering',
+              'Tata Power-DDL (TPDDL) net metering',
+              'NDMC net metering',
+              'DHBVN net metering',
+              'UHBVN net metering',
+              'Hybrid solar with battery backup',
+              'Solar pergola',
+            ],
             taxID: '07AAPCR7379M1ZB',
             identifier: {
               '@type': 'PropertyValue',
@@ -213,8 +238,10 @@ export default function HomePage() {
               { '@type': 'City', name: 'Delhi' },
               { '@type': 'City', name: 'Faridabad' },
               { '@type': 'City', name: 'Gurgaon' },
+              { '@type': 'State', name: 'Delhi' },
+              { '@type': 'State', name: 'Haryana' },
             ],
-            hasMap: registeredOffice.mapsUrl,
+            hasMap: delhiOffice.gbpUrl,
             department: [
               {
                 '@type': 'LocalBusiness',
@@ -224,7 +251,9 @@ export default function HomePage() {
                 telephone: phone ? `+91${phone}` : undefined,
                 email: 'raytrixenergy@gmail.com',
                 address: postalAddress(faridabadOffice),
-                hasMap: faridabadOffice.mapsUrl,
+                geo: geoCoordinates(faridabadOffice),
+                openingHoursSpecification: openingHoursSchema,
+                hasMap: faridabadOffice.gbpUrl,
               },
             ],
             serviceType: 'Solar Panel Installation',
@@ -336,7 +365,7 @@ export default function HomePage() {
           title="Our Work"
           subtitle="Recent solar installations across Delhi-NCR."
         />
-        <div className="grid gap-4 sm:gap-6 md:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-4 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
           {projects.map((p) => (
             <ProjectCard key={p.id} project={p} />
           ))}
@@ -435,7 +464,7 @@ export default function HomePage() {
               {/* Service area note */}
               <div className="mt-6 rounded-xl border border-secondary/30 bg-secondary/5 p-3">
                 <p className="text-xs text-text-light">
-                  <span className="font-semibold text-text">Service Areas:</span> Delhi (up to ₹1,56,000 subsidy), Faridabad &amp; Gurgaon (up to ₹78,000 central subsidy)
+                  <span className="font-semibold text-text">Service Areas:</span> All of Delhi (up to ₹1,56,000 subsidy) and Haryana, including Faridabad &amp; Gurgaon (up to ₹78,000 central subsidy)
                 </p>
               </div>
             </div>

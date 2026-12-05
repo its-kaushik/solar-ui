@@ -90,7 +90,7 @@ export default function SolarCalculatorClient() {
             </div>
             <h3 className="mt-3 font-heading text-sm font-bold text-text">Subsidy Calculation</h3>
             <p className="mt-1 text-xs text-text-light">
-              Central subsidy (PM Surya Ghar) for residential + Delhi state subsidy & GBI for BSES area.
+              Central subsidy (PM Surya Ghar) for residential + Delhi state subsidy &amp; GBI for Delhi connections (BSES, TPDDL, NDMC).
             </p>
           </div>
           <div className="rounded-xl bg-bg p-5 text-center">
@@ -99,7 +99,7 @@ export default function SolarCalculatorClient() {
             </div>
             <h3 className="mt-3 font-heading text-sm font-bold text-text">Savings Estimate</h3>
             <p className="mt-1 text-xs text-text-light">
-              Based on average BSES electricity rate of ₹7/unit and 25-year panel lifespan.
+              Based on an average tariff of about ₹7/unit in Delhi and ₹6.5/unit in Haryana (DHBVN), and a 25-year panel lifespan.
             </p>
           </div>
         </div>

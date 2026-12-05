@@ -12,6 +12,7 @@ import { googleReviews } from '@/data/reviews';
 
 export const metadata: Metadata = {
   title: 'Our Work — Projects & Testimonials',
+  alternates: { canonical: '/our-work' },
   description:
     'See our completed solar installations across Delhi, Faridabad, and Gurgaon. Real projects, real savings, real customer reviews.',
   openGraph: {
@@ -43,7 +44,7 @@ export default function OurWorkPage() {
       <SectionWrapper>
         <SectionHeading
           title="Recent Projects"
-          subtitle="Each project includes complete EPC — from site survey to net metering to subsidy disbursement."
+          subtitle="Real Raytrix Energy installations — each one a complete EPC job, from site survey to net metering and subsidy paperwork."
         />
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {projects.map((project) => (
@@ -51,7 +52,7 @@ export default function OurWorkPage() {
           ))}
         </div>
         <p className="mt-6 text-center text-sm text-text-light">
-          More projects will be added as we complete installations.
+          Project photos are being added. Read our verified Google reviews below for more installations across Delhi-NCR.
         </p>
       </SectionWrapper>
 

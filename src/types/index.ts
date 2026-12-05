@@ -12,10 +12,15 @@ export interface Testimonial {
 export interface Project {
   id: string;
   title: string;
+  /** Locality as shown to visitors, e.g. "DLF Phase 1, Gurugram". */
   area: string;
+  /** Service-area slug this project belongs to ("delhi", "gurgaon", "faridabad"). */
+  serviceArea: string;
   systemSize: string;
   systemType: 'on-grid' | 'off-grid' | 'hybrid';
-  date: string;
+  /** Commissioning date (ISO), if known. */
+  date?: string;
+  /** Processed photos under /images/projects/<id>/. Empty until real photos are added. */
   images: string[];
   description?: string;
 }
@@ -25,6 +30,8 @@ export interface BlogPostMeta {
   title: string;
   excerpt: string;
   date: string;
+  /** Last substantive review/update (ISO). Falls back to `date` when absent. */
+  updated?: string;
   readTime: string;
   featuredImage: string;
   tags: string[];

@@ -4,6 +4,7 @@ import SolarCalculatorClient from '@/components/SolarCalculatorClient';
 
 export const metadata: Metadata = {
   title: 'Solar Savings Calculator',
+  alternates: { canonical: '/solar-calculator' },
   description:
     'Calculate your rooftop solar savings in Delhi. Get instant estimates for system size, cost, government subsidies (PM Surya Ghar + Delhi state), and 25-year savings.',
 };

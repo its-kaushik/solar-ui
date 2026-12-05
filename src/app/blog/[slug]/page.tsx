@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { Clock, Calendar } from 'lucide-react';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import { MDXRemote } from 'next-mdx-remote/rsc';
+import remarkGfm from 'remark-gfm';
 import SectionWrapper from '@/components/SectionWrapper';
 import BlogCard from '@/components/BlogCard';
 import CTAButton from '@/components/CTAButton';
@@ -28,11 +29,13 @@ export async function generateMetadata({
   return {
     title: post.title,
     description: post.excerpt,
+    alternates: { canonical: `/blog/${slug}` },
     openGraph: {
       title: post.title,
       description: post.excerpt,
       type: 'article',
       publishedTime: post.date,
+      modifiedTime: post.updated || post.date,
     },
   };
 }
@@ -49,7 +52,10 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     '@type': 'BlogPosting',
     headline: post.title,
     description: post.excerpt,
+    url: `https://www.raytrixenergy.com/blog/${slug}`,
+    mainEntityOfPage: `https://www.raytrixenergy.com/blog/${slug}`,
     datePublished: post.date,
+    dateModified: post.updated || post.date,
     author: {
       '@type': 'Organization',
       name: 'Raytrix Energy (OPC) Private Limited',
@@ -81,7 +87,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           <div className="mt-4 flex items-center gap-4 text-sm text-gray-300">
             <span className="inline-flex items-center gap-1">
               <Calendar className="h-4 w-4" />
-              {new Date(post.date).toLocaleDateString('en-IN', {
+              {post.updated ? 'Updated ' : ''}
+              {new Date(post.updated || post.date).toLocaleDateString('en-IN', {
                 day: 'numeric',
                 month: 'long',
                 year: 'numeric',
@@ -110,7 +117,11 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       {/* Content */}
       <SectionWrapper>
         <article className="mx-auto max-w-3xl">
-          <MDXRemote source={post.content} components={mdxComponents} />
+          <MDXRemote
+            source={post.content}
+            components={mdxComponents}
+            options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }}
+          />
         </article>
       </SectionWrapper>
 

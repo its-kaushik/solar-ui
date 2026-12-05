@@ -67,7 +67,7 @@ export default function ContactForm({ compact = false }: ContactFormProps) {
       <div className="rounded-2xl bg-accent/10 p-6 text-center">
         <p className="font-heading text-lg font-bold text-accent">Thank you!</p>
         <p className="mt-2 text-sm text-text-light">
-          We&apos;ll get back to you within 24 hours.
+          We&apos;ll call you back within 30 minutes (9 AM–10 PM, all 7 days).
         </p>
       </div>
     );

@@ -4,6 +4,7 @@ import SectionWrapper from '@/components/SectionWrapper';
 
 export const metadata: Metadata = {
   title: 'Terms & Conditions',
+  alternates: { canonical: '/terms' },
   description:
     'Terms and conditions for using the Raytrix Energy website and services.',
   openGraph: {
@@ -41,9 +42,9 @@ export default function TermsPage() {
           <h2>2. About the Company</h2>
           <p>
             Raytrix Energy (OPC) Private Limited is a registered One Person Company providing solar power
-            system installation services. The company is registered with BSES Power Ltd
-            (BRPL) as an authorized solar installation vendor and is enrolled with the Ministry of
-            New and Renewable Energy (MNRE).
+            system installation services. The company is an empanelled vendor under the PM Surya Ghar
+            Muft Bijli Yojana for Delhi and Haryana, and is enrolled with the Ministry of New and
+            Renewable Energy (MNRE).
           </p>
 
           <h2>3. Services</h2>

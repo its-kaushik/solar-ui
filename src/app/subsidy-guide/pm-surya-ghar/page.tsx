@@ -8,6 +8,7 @@ import CTAButton from '@/components/CTAButton';
 
 export const metadata: Metadata = {
   title: 'PM Surya Ghar Yojana — Subsidy Guide',
+  alternates: { canonical: '/subsidy-guide/pm-surya-ghar' },
   description:
     'Complete guide to PM Surya Ghar Muft Bijli Yojana. Get up to Rs 78,000 subsidy for rooftop solar. Eligibility, amounts, application process, and required documents.',
   openGraph: {
@@ -29,7 +30,7 @@ const subsidySlabs = [
 
 const eligibility = [
   'Residential consumer with a valid electricity connection',
-  'Electricity connection under BSES (for Delhi)',
+  'A residential electricity connection — in Delhi (BSES Rajdhani, BSES Yamuna, TPDDL or NDMC) or Haryana (DHBVN or UHBVN)',
   'System must be on-grid with net metering',
   'Only one subsidy per household',
   'System must be installed by a registered vendor (like Raytrix Energy)',
@@ -48,9 +49,9 @@ const process = [
   { step: 1, title: 'Register on PM Surya Ghar Portal', description: 'Create an account on pmsuryaghar.gov.in with your electricity consumer number.' },
   { step: 2, title: 'Choose a Registered Vendor', description: 'Select Raytrix Energy as your installation vendor from the portal.' },
   { step: 3, title: 'Site Survey & Installation', description: 'We visit your site, design the system, and complete the installation.' },
-  { step: 4, title: 'Net Meter Installation', description: 'BSES installs a bi-directional meter and inspects the system.' },
+  { step: 4, title: 'Net Meter Installation', description: 'Your DISCOM (BSES, TPDDL, NDMC, DHBVN or UHBVN) installs a bi-directional meter and inspects the system.' },
   { step: 5, title: 'Upload Commissioning Report', description: 'We upload all required documents and the commissioning report on the portal.' },
-  { step: 6, title: 'Subsidy Disbursement', description: 'Subsidy amount is transferred directly to your bank account via DBT within 30-45 days.' },
+  { step: 6, title: 'Subsidy Disbursement', description: 'Subsidy amount is transferred directly to your bank account via DBT, about 45 days after commissioning and net metering.' },
 ];
 
 const faqs = [
@@ -68,7 +69,7 @@ const faqs = [
   },
   {
     q: 'How long does it take to receive the subsidy?',
-    a: 'Typically 30-45 days after the commissioning report is uploaded and verified on the PM Surya Ghar portal.',
+    a: 'About 45 days after commissioning and net metering, once the commissioning report is verified on the PM Surya Ghar portal.',
   },
   {
     q: 'Can I get both central and state subsidy?',
