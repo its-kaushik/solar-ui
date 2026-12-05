@@ -40,7 +40,9 @@ function installationScope(area: ServiceArea) {
 }
 
 export default function ServiceAreaPage({ area }: { area: ServiceArea }) {
-  const localProjects = projects.filter((p) => p.serviceArea === area.slug);
+  const localProjects = area.projectIds
+    ? projects.filter((p) => area.projectIds!.includes(p.id))
+    : projects.filter((p) => p.serviceArea === area.slug);
   const reviewAreas = area.testimonialAreas ?? [area.city];
   const localTestimonials = testimonials.filter((t) => reviewAreas.some((a) => t.area?.includes(a)));
   const regionName = regionLabels[area.region].name;
@@ -78,7 +80,7 @@ export default function ServiceAreaPage({ area }: { area: ServiceArea }) {
         <div className="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
           <Breadcrumbs
             items={[
-              { label: 'Service Areas' },
+              { label: 'Service Areas', href: '/service-areas' },
               ...(area.parent ? [area.parent] : []),
               { label: area.breadcrumbLabel ?? area.city },
             ]}

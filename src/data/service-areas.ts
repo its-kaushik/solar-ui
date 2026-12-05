@@ -30,6 +30,8 @@ export interface ServiceArea {
   /** Breadcrumb parent, e.g. the Delhi hub for a Delhi sub-area, and this page's own crumb label. */
   parent?: { label: string; href: string };
   breadcrumbLabel?: string;
+  /** Projects to show, by id; defaults to projects whose serviceArea is this slug. */
+  projectIds?: string[];
   /** Review `area` substrings to show; defaults to [city]. */
   testimonialAreas?: string[];
   /** schema.org areaServed names (Place); defaults to the city. */
@@ -131,7 +133,8 @@ export const serviceAreas: ServiceArea[] = [
     metaDescription:
       'Rooftop solar installation in Gurgaon (Gurugram) with up to ₹78,000 PM Surya Ghar subsidy. DHBVN net metering, paperwork, and end-to-end installation. Free site survey.',
     heroSubtitle:
-      'Rooftop solar for Gurgaon (Gurugram) homes with up to ₹78,000 central subsidy — DHBVN net metering, PM Surya Ghar paperwork, and installation handled end to end.',
+      'Rooftop solar and solar pergolas for Gurgaon (Gurugram) homes, from DLF Phase 1 to Golf Course Road. Up to ₹78,000 central subsidy, with DHBVN net metering and PM Surya Ghar paperwork handled end to end.',
+    whatsappCta: 'WhatsApp us your sector',
     subsidyMax: '₹78,000',
     localities: [
       'DLF Phases 1–5',
@@ -147,6 +150,43 @@ export const serviceAreas: ServiceArea[] = [
       'Gurgaon has some of the highest household electricity bills in the NCR, driven by year-round cooling load across its builder floors, independent floors, and villas. Rooftop solar pays back quickly here, and Raytrix Energy installs across Gurugram — DLF phases, Sushant Lok, Nirvana Country, South City, Sohna Road, Golf Course Road, Palam Vihar, and the New Gurgaon sectors.',
       'Gurgaon is served by Dakshin Haryana Bijli Vitran Nigam (DHBVN), so net metering and approvals go through DHBVN rather than a Delhi DISCOM such as BSES or TPDDL. We manage the DHBVN feasibility approval, bi-directional meter installation, and inspection for you as part of a fully managed, end-to-end installation.',
       'Independent floors and villas in Gurgaon typically install 3–6 kW systems. One of our customers in Nirvana Country installed a 5 kW system and received the subsidy within a month — the kind of turnaround we aim for on every project.',
+      'In DLF Phase 1 we installed a 10 kW on-grid solar pergola over the terrace. It powers the home and gives the family a shaded, usable space underneath instead of a roof covered in panels.',
+    ],
+    sections: [
+      {
+        title: 'Solar for Larger Gurgaon Homes',
+        subtitle: 'DLF phases, Golf Course Road and villas with high bills.',
+        bullets: [
+          {
+            title: 'Keep the terrace usable',
+            text: 'A solar pergola or raised frame, 8.5–10 ft high, puts the panels overhead so the terrace stays usable. Our DLF Phase 1 pergola is a 10 kW example.',
+          },
+          {
+            title: 'Size for savings, not just the subsidy',
+            text: 'The central subsidy is calculated on the first 3 kW, so in a large home most of the return comes from bill savings. We size the system from your bills across the year.',
+          },
+          {
+            title: '3-phase homes',
+            text: 'Larger systems usually use a 3-phase inverter, which needs a 3-phase connection. We check your connection and sanctioned load during the survey and handle any DHBVN paperwork.',
+          },
+          {
+            title: 'Battery backup',
+            text: 'A hybrid system with a battery keeps essentials running during a power cut. Hybrid systems qualify for the same subsidy as on-grid.',
+          },
+        ],
+      },
+    ],
+    related: [
+      {
+        label: 'Solar pergolas',
+        href: '/services/solar-pergola',
+        text: 'Raised solar structures that keep your terrace usable, like our DLF Phase 1 project.',
+      },
+      {
+        label: 'Our work',
+        href: '/our-work',
+        text: 'Photos of our real installations in Gurgaon and Delhi.',
+      },
     ],
     subsidyNote: [
       'Gurgaon homeowners are eligible for the central PM Surya Ghar Muft Bijli Yojana subsidy of up to ₹78,000 for a 3 kW or larger residential system — ₹30,000 per kW for the first 2 kW plus ₹18,000 for the third kW. It is a national scheme, filed on the national portal with DHBVN as your DISCOM, and applies in Haryana just as it does across India.',
@@ -243,6 +283,16 @@ export const serviceAreas: ServiceArea[] = [
       },
     ],
     related: [
+      {
+        label: 'Solar in South Delhi',
+        href: '/service-areas/south-delhi',
+        text: 'Greater Kailash, Saket, Vasant Vihar and Defence Colony, with raised frames that keep your terrace usable.',
+      },
+      {
+        label: 'West Delhi & Najafgarh',
+        href: '/service-areas/west-delhi',
+        text: 'Multi-floor homes where each floor’s connection gets its own system and subsidy.',
+      },
       {
         label: 'Farmhouse solar in Chhatarpur',
         href: '/service-areas/chhatarpur-farmhouses',
@@ -409,6 +459,232 @@ export const serviceAreas: ServiceArea[] = [
       {
         q: 'Do you cover Sainik Farms, Sultanpur and Westend Greens?',
         a: 'Yes. We cover the farmhouse areas of South Delhi, including Chhatarpur, Sainik Farms, Sultanpur, Westend Greens, Dera Mandi, Satbari, Gadaipur, Asola and Fatehpur Beri, from our office in Sangam Vihar.',
+      },
+    ],
+  },
+
+  // ---------------------------------------------------------------------------
+  // South Delhi — backed by: HQ in Sangam Vihar, Sangam Vihar 3 kW photo (raised frame),
+  // South Extension 4 kW and Saket Google reviews. Angle: larger premium homes.
+  {
+    slug: 'south-delhi',
+    city: 'South Delhi',
+    state: 'Delhi',
+    region: 'delhi',
+    discomShort: 'BSES Rajdhani',
+    discomFull: 'BSES Rajdhani (BRPL)',
+    metaTitle: 'Solar Installation in South Delhi: GK & Saket',
+    metaDescription:
+      'Rooftop solar for South Delhi homes in GK, Saket, Vasant Vihar and Defence Colony, from our Sangam Vihar office. Up to ₹1,56,000 subsidy and raised frames that keep your terrace usable.',
+    heroSubtitle:
+      'Rooftop solar for homes in Greater Kailash, Saket, Vasant Vihar, Defence Colony and across South Delhi, installed from our office in Sangam Vihar. Up to ₹1,56,000 subsidy, with BSES Rajdhani net metering handled for you.',
+    subsidyMax: '₹1,56,000',
+    subsidyTitle: 'Solar Subsidy in South Delhi',
+    whatsappCta: 'WhatsApp us your colony',
+    surveyCta: 'Book my free survey in South Delhi',
+    parent: { label: 'Delhi', href: '/service-areas/delhi' },
+    projectIds: ['sangam-vihar-3kw'],
+    testimonialAreas: ['South Extension', 'Saket', 'Sangam Vihar'],
+    areaServedNames: ['South Delhi', 'Greater Kailash', 'Saket', 'Vasant Vihar', 'Defence Colony', 'South Extension', 'Hauz Khas'],
+    localities: [
+      'Greater Kailash',
+      'Saket',
+      'Vasant Vihar',
+      'Vasant Kunj',
+      'Defence Colony',
+      'South Extension',
+      'Hauz Khas',
+      'Malviya Nagar',
+      'Sheikh Sarai',
+      'Chittaranjan Park',
+      'Kalkaji',
+      'Sangam Vihar',
+    ],
+    intro: [
+      'Raytrix Energy is based in Sangam Vihar, so South Delhi is our home ground: site surveys, installation and the three maintenance visits a year are a short drive away. Our founder, Mayank Kaushik, personally oversees every installation. Homeowners in South Extension and Saket have reviewed our work on Google, including a 4 kW system in South Extension where the subsidy arrived on time.',
+      'Larger South Delhi homes often use far more than 3 kW worth of electricity, with several air conditioners running through the summer. The subsidy is calculated on the first 3 kW, so for these homes the real return comes from bill savings, and a 5 or 10 kW system usually makes more sense than the subsidy minimum.',
+      'Many families don’t want to give up their terrace to panels. A raised frame or solar pergola, 8.5–10 ft high, puts the panels overhead and keeps the space usable underneath. Our Sangam Vihar installation is built exactly this way.',
+    ],
+    subsidyNote: [
+      'A South Delhi home installing 3 kW or more on a domestic connection qualifies for up to ₹78,000 central subsidy under PM Surya Ghar plus up to ₹78,000 Delhi state subsidy: up to ₹1,56,000 in total, including homes that use more than 400 units a month.',
+      'The subsidy is the same for a 3 kW and a 10 kW system, so on a larger home it covers a smaller share of the cost; the rest pays back through bill savings. Hybrid systems with a battery qualify too. The subsidy is credited about 45 days after commissioning and net metering.',
+    ],
+    sections: [
+      {
+        title: 'What South Delhi Homeowners Ask For',
+        subtitle: 'The choices we help you make during the free survey.',
+        bullets: [
+          {
+            title: 'Keep the terrace usable',
+            text: 'A raised frame or solar pergola, 8.5–10 ft high, so the terrace stays usable for sitting, drying clothes or plants. Raising bifacial panels also lets more reflected light reach their back side.',
+          },
+          {
+            title: 'Size for your bills, not the subsidy',
+            text: 'We look at your bills across the year, including summer AC peaks. Each kW generates about 120 units a month in Delhi, so a home using 600 units a month needs around 5 kW.',
+          },
+          {
+            title: 'Backup during power cuts',
+            text: 'An on-grid system switches off during a power cut. A hybrid system with a battery keeps lights, fans, Wi-Fi and the fridge running, and still qualifies for the subsidy.',
+          },
+          {
+            title: 'Premium components',
+            text: 'Adani or Waaree TOPCon bifacial panels with a 30-year warranty, a 10-year inverter warranty and 5 years of free maintenance with every system.',
+          },
+        ],
+      },
+    ],
+    related: [
+      {
+        label: 'Solar across Delhi',
+        href: '/service-areas/delhi',
+        text: 'Subsidy, DISCOMs and prices for every part of Delhi.',
+      },
+      {
+        label: 'Solar pergolas',
+        href: '/services/solar-pergola',
+        text: 'Raised solar structures that keep your terrace usable.',
+      },
+      {
+        label: 'Farmhouse solar in Chhatarpur',
+        href: '/service-areas/chhatarpur-farmhouses',
+        text: 'Large on-grid and hybrid systems for South Delhi farmhouses.',
+      },
+    ],
+    mapQuery: 'South Delhi, New Delhi',
+    mapTitle: 'Serving All of South Delhi from Sangam Vihar',
+    office: delhiOffice,
+    faqs: [
+      {
+        q: 'Do you install solar in Greater Kailash, Saket and Vasant Vihar?',
+        a: 'Yes. We install across South Delhi, including Greater Kailash, Saket, Vasant Vihar, Vasant Kunj, Defence Colony, South Extension, Hauz Khas, Malviya Nagar and Chittaranjan Park, from our office in Sangam Vihar.',
+      },
+      {
+        q: 'Can I keep using my terrace after installing solar?',
+        a: 'Yes. We can mount the panels on a raised frame or solar pergola 8.5–10 ft high, so the terrace stays usable underneath. Our Sangam Vihar installation is built this way. Raised structures are quoted after a site survey.',
+      },
+      {
+        q: 'Is solar worth it for a large home if the subsidy stops at 3 kW?',
+        a: 'Usually, yes. The subsidy covers up to ₹1,56,000 on the first 3 kW, and the remaining capacity pays back through lower bills. Larger homes with high summer bills often see the biggest savings in rupees.',
+      },
+      {
+        q: 'What does a 5 kW system cost in South Delhi?',
+        a: 'Our 5 kW on-grid system in Delhi starts at ₹2,95,000 including GST (December 2026), about ₹1,39,000 after the maximum ₹1,56,000 subsidy. A 10 kW system starts at ₹5,10,000. We confirm your exact price after a free site survey.',
+      },
+      {
+        q: 'Which DISCOM handles net metering in South Delhi?',
+        a: 'Most of South Delhi is served by BSES Rajdhani. Your DISCOM is printed on your bill, and we handle the net metering application and inspection with it for you.',
+      },
+    ],
+  },
+
+  // ---------------------------------------------------------------------------
+  // West Delhi — backed by: Jharoda Kalan 15 kW (3 × 5 kW) photo and project.
+  // Angle: one roof, several floors/connections, each with its own subsidy.
+  {
+    slug: 'west-delhi',
+    city: 'West Delhi',
+    state: 'Delhi',
+    region: 'delhi',
+    discomShort: 'BSES Rajdhani',
+    discomFull: 'BSES Rajdhani (BRPL)',
+    h1: 'Solar Panel Installation in West Delhi & Najafgarh',
+    metaTitle: 'Solar Installation in Najafgarh & West Delhi',
+    metaDescription:
+      'Rooftop solar in Najafgarh, Dwarka, Jharoda Kalan and West Delhi. Separate systems for each floor’s connection, each with its own subsidy of up to ₹1,56,000. Free site survey.',
+    heroSubtitle:
+      'Rooftop solar for homes in Najafgarh, Dwarka, Jharoda Kalan and across West Delhi, including multi-floor homes where each floor has its own connection and its own subsidy. BSES Rajdhani net metering handled for you.',
+    subsidyMax: '₹1,56,000',
+    subsidyTitle: 'Subsidy for Each Connection',
+    whatsappCta: 'WhatsApp us your locality',
+    parent: { label: 'Delhi', href: '/service-areas/delhi' },
+    projectIds: ['jharoda-kalan-3x5kw'],
+    testimonialAreas: [],
+    areaServedNames: ['West Delhi', 'Najafgarh', 'Dwarka', 'Jharoda Kalan', 'Uttam Nagar', 'Janakpuri'],
+    localities: [
+      'Najafgarh',
+      'Jharoda Kalan',
+      'Dwarka',
+      'Uttam Nagar',
+      'Janakpuri',
+      'Vikaspuri',
+      'Kakrola',
+      'Chhawla',
+      'Dichaon Kalan',
+      'Goyla Dairy',
+    ],
+    intro: [
+      'In Jharoda Kalan, near Najafgarh, we installed 15 kW of rooftop solar on a single roof: three separate 5 kW systems, one for each floor. Each floor has its own electricity connection, so each system was net-metered on its own and each connection received its own subsidy.',
+      'Many West Delhi homes are built the same way, with the family spread across several floors and a separate meter for each. Instead of one system on one connection, each floor can have its own system and claim its own subsidy of up to ₹1,56,000, as long as the roof has space for all of them and everyone who shares it agrees.',
+      'We are based in Sangam Vihar and install across West Delhi, from Najafgarh and Jharoda Kalan to Dwarka, Uttam Nagar and Janakpuri. Our founder, Mayank Kaushik, personally oversees every installation.',
+    ],
+    subsidyNote: [
+      'Each domestic connection can apply for its own subsidy: up to ₹78,000 central subsidy under PM Surya Ghar plus up to ₹78,000 Delhi state subsidy, up to ₹1,56,000 per connection for a 3 kW or larger system.',
+      'At Jharoda Kalan that meant three separate applications for three 5 kW systems, one per floor. Each subsidy is credited to the account holder of that connection about 45 days after commissioning and net metering.',
+    ],
+    sections: [
+      {
+        title: 'Solar for Multi-Floor Homes',
+        subtitle: 'How one roof can carry a system for every floor.',
+        bullets: [
+          {
+            title: 'One system per connection',
+            text: 'Each floor’s system connects to that floor’s meter, so each connection is net-metered separately and each bill comes down on its own.',
+          },
+          {
+            title: 'Roof space',
+            text: 'A 5 kW system needs roughly the space of 8–9 of our 605–630 W panels. We map the roof during the survey to see how many systems fit, including on a raised frame if the roof is crowded.',
+          },
+          {
+            title: 'Agreement on the roof',
+            text: 'When several families share a roof, everyone needs to agree on where each system goes. We plan the layout with all of you before we start.',
+          },
+          {
+            title: 'Separate paperwork',
+            text: 'Each connection needs its own net metering and subsidy application. We file and follow up on all of them.',
+          },
+        ],
+      },
+    ],
+    related: [
+      {
+        label: 'Solar across Delhi',
+        href: '/service-areas/delhi',
+        text: 'Subsidy, DISCOMs and prices for every part of Delhi.',
+      },
+      {
+        label: 'BSES net metering, step by step',
+        href: '/blog/bses-net-metering-process-delhi',
+        text: 'What happens between installation and your first net-metered bill.',
+      },
+      {
+        label: 'Our work',
+        href: '/our-work',
+        text: 'Photos of the Jharoda Kalan installation and our other projects.',
+      },
+    ],
+    mapQuery: 'Najafgarh, New Delhi',
+    mapTitle: 'Areas We Cover in West Delhi',
+    office: delhiOffice,
+    faqs: [
+      {
+        q: 'Our house has a separate connection on each floor. Can each floor get a subsidy?',
+        a: 'Yes. Each domestic connection applies for its own subsidy of up to ₹1,56,000 for a 3 kW or larger system. In Jharoda Kalan we installed three 5 kW systems on one roof, one per floor, and each connection received its own subsidy.',
+      },
+      {
+        q: 'Is there enough roof space for more than one system?',
+        a: 'It depends on the roof. A 5 kW system needs roughly 8–9 of our 605–630 W panels. We map your roof during the free survey and tell you how many systems fit, including on a raised frame if needed.',
+      },
+      {
+        q: 'Do you install in Najafgarh and Dwarka?',
+        a: 'Yes. We install across West Delhi, including Najafgarh, Jharoda Kalan, Dwarka, Uttam Nagar, Janakpuri, Vikaspuri, Kakrola and Chhawla.',
+      },
+      {
+        q: 'What does it cost per floor?',
+        a: 'Our 3 kW on-grid system in Delhi starts at ₹1,95,000 including GST (December 2026), about ₹39,000 after the full subsidy, and a 5 kW system starts at ₹2,95,000. Each floor’s system is priced separately and gets its own subsidy.',
+      },
+      {
+        q: 'Which DISCOM handles net metering in West Delhi?',
+        a: 'Most of West Delhi, including Najafgarh and Dwarka, is served by BSES Rajdhani. Your DISCOM is printed on your bill, and we handle every net metering application for you.',
       },
     ],
   },

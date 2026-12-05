@@ -22,9 +22,9 @@ export default function HeroSection() {
           </p>
 
           <h1 className="mt-4 font-heading text-3xl font-bold leading-tight text-text-inverse sm:text-4xl lg:text-5xl lg:leading-tight">
-            Powering Delhi,
+            Rooftop Solar for Homes in
             <br />
-            One Rooftop at a Time
+            South Delhi, Gurgaon &amp; Faridabad
           </h1>
 
           <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-gray-300 sm:mt-6 sm:text-lg">

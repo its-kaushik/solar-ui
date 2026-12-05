@@ -11,6 +11,8 @@ const CITY_PREFILL: Record<string, string> = {
   gurgaon: 'Gurgaon, Haryana — ',
   delhi: 'Delhi — ',
   'chhatarpur-farmhouses': 'Farmhouse — ',
+  'south-delhi': 'South Delhi — ',
+  'west-delhi': 'West Delhi — ',
 };
 
 interface ContactFormProps {
