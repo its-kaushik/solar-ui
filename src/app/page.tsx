@@ -47,12 +47,13 @@ import { projects } from '@/data/projects';
 import { getAllPosts } from '@/lib/blog';
 
 export const metadata: Metadata = {
-  title: 'Raytrix Energy — Rooftop Solar Installation in Delhi',
+  // ~60 characters; "absolute" skips the "— Raytrix Energy" template so the brand isn't repeated.
+  title: { absolute: 'Rooftop Solar Installer in South Delhi & NCR | Raytrix Energy' },
   description:
     'PM Surya Ghar empanelled rooftop solar installer for Delhi & Haryana. Up to ₹1,56,000 subsidy in Delhi. Net metering with BSES, TPDDL & DHBVN. 5-year AMC included.',
   alternates: { canonical: '/' },
   openGraph: {
-    title: 'Raytrix Energy — Rooftop Solar Installation in Delhi',
+    title: 'Rooftop Solar Installer in South Delhi & NCR | Raytrix Energy',
     description:
       'Get rooftop solar panels installed in Delhi with up to ₹1,56,000 government subsidy.',
     type: 'website',

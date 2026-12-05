@@ -11,6 +11,7 @@ const footerLinks = {
       { label: 'Residential Solar', href: '/services/residential' },
       { label: 'Commercial Solar', href: '/services/commercial' },
       { label: 'Maintenance & AMC', href: '/services/maintenance' },
+      { label: 'Solar Pergola', href: '/services/solar-pergola' },
       { label: 'Solar Pricing', href: '/pricing' },
     ],
   },
@@ -25,8 +26,9 @@ const footerLinks = {
   areas: {
     title: 'Service Areas',
     links: [
-      { label: 'Solar in Delhi', href: '/services/residential' },
       { label: 'Solar in Delhi', href: '/service-areas/delhi' },
+      { label: 'South Delhi', href: '/service-areas/south-delhi' },
+      { label: 'West Delhi & Najafgarh', href: '/service-areas/west-delhi' },
       { label: 'Farmhouse Solar (Chhatarpur)', href: '/service-areas/chhatarpur-farmhouses' },
       { label: 'Solar in Faridabad', href: '/service-areas/faridabad' },
       { label: 'Solar in Gurgaon', href: '/service-areas/gurgaon' },

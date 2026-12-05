@@ -14,6 +14,7 @@ const navLinks = [
     children: [
       { label: 'Residential Solar', href: '/services/residential' },
       { label: 'Commercial Solar', href: '/services/commercial' },
+      { label: 'Solar Pergola', href: '/services/solar-pergola' },
       { label: 'Maintenance & AMC', href: '/services/maintenance' },
     ],
   },

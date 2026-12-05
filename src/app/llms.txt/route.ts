@@ -59,8 +59,11 @@ The customer pays the full price at installation; the subsidy is credited about 
 - [Residential solar](${SITE_URL}/services/residential): on-grid, hybrid and off-grid systems for homes
 - [Commercial solar](${SITE_URL}/services/commercial)
 - [Maintenance & AMC](${SITE_URL}/services/maintenance)
+- [Solar pergola](${SITE_URL}/services/solar-pergola): raised solar structures 8.5–10 ft high that keep the terrace usable; 10 kW pergola in DLF Phase 1; structure quoted after survey
 - [Our work](${SITE_URL}/our-work): real installations and verified Google reviews
 - [Solar in Delhi](${SITE_URL}/service-areas/delhi): all four Delhi DISCOMs, up to ₹1,56,000 subsidy, Sangam Vihar and Jharoda Kalan projects
+- [Solar in South Delhi](${SITE_URL}/service-areas/south-delhi): GK, Saket, Vasant Vihar, Defence Colony; larger homes, raised frames, Sangam Vihar project
+- [Solar in West Delhi & Najafgarh](${SITE_URL}/service-areas/west-delhi): multi-floor homes with one connection per floor, each with its own subsidy; Jharoda Kalan 15 kW project
 - [Farmhouse solar in Chhatarpur](${SITE_URL}/service-areas/chhatarpur-farmhouses): large and hybrid systems for Chhatarpur, Sainik Farms, Sultanpur and Westend Greens farmhouses; subsidy on domestic connections
 - [Solar in Faridabad](${SITE_URL}/service-areas/faridabad): DHBVN net metering, local office in Sector 37
 - [Solar in Gurgaon](${SITE_URL}/service-areas/gurgaon): DHBVN net metering, DLF Phase 1 pergola project

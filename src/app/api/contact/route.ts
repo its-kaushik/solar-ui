@@ -26,7 +26,7 @@ interface ContactBody {
 
 const SAFE_PATH = /^\/[a-z0-9\-/]{0,100}$/;
 const SAFE_TOKEN = /^[a-z0-9_\-]{1,50}$/i;
-const KNOWN_CITIES = ['delhi', 'faridabad', 'gurgaon', 'chhatarpur-farmhouses'];
+const KNOWN_CITIES = ['delhi', 'faridabad', 'gurgaon', 'chhatarpur-farmhouses', 'south-delhi', 'west-delhi'];
 
 /** Drop any attribution value that isn't a plain path / token, so nothing odd reaches the email or Sheet. */
 function sanitizeAttribution(body: ContactBody) {

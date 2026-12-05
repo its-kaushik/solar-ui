@@ -189,14 +189,14 @@ Rule: **every page must have real proof behind it** (an office, a photographed p
 
 | Page | Backed by | Main search terms |
 |---|---|---|
-| `/service-areas` hub (currently 404) | Links to every area | solar installer Delhi NCR |
+| `/service-areas` hub ✅ built (Dec 2026) | Links to every area | solar installer Delhi NCR |
 | `/service-areas/delhi` ✅ drafted (Dec 2026): DISCOM-by-area table, Delhi prices, both Delhi projects, 4 Delhi reviews | All Delhi DISCOMs, HQ, all Delhi projects | solar panel installation Delhi, PM Surya Ghar vendor Delhi |
-| `/service-areas/south-delhi` | HQ in Sangam Vihar; Sangam Vihar case study; South Ex and Saket reviews | solar installation South Delhi, GK, Saket, Vasant Vihar, Defence Colony |
+| `/service-areas/south-delhi` ✅ built (Dec 2026) | HQ in Sangam Vihar; Sangam Vihar case study; South Ex and Saket reviews | solar installation South Delhi, GK, Saket, Vasant Vihar, Defence Colony |
 | `/service-areas/chhatarpur-farmhouses` ✅ drafted (Dec 2026): domestic-connection subsidy rule, farmhouse planning (3-phase, battery, elevated structures), Delhi prices | **Dera Mandi 6 kW farmhouse review**; proximity to HQ | solar for farmhouse Delhi, Chhatarpur farms, Sainik Farms, Sultanpur, Westend Greens |
-| `/service-areas/west-delhi` (Najafgarh) | **Jharoda Kalan 15 kW case study** | solar installation Najafgarh, Dwarka, Jharoda Kalan |
-| `/service-areas/gurgaon` (rebuild) | **DLF Phase 1 pergola case study**; Nirvana Country review | solar installation Gurgaon, DLF Phase 1, Golf Course Road |
+| `/service-areas/west-delhi` (Najafgarh) ✅ built (Dec 2026) | **Jharoda Kalan 15 kW case study** | solar installation Najafgarh, Dwarka, Jharoda Kalan |
+| `/service-areas/gurgaon` (rebuild) ✅ DLF pergola, larger-home section (Dec 2026) | **DLF Phase 1 pergola case study**; Nirvana Country review | solar installation Gurgaon, DLF Phase 1, Golf Course Road |
 | `/service-areas/faridabad` (strengthen) | Staffed Sector 37 office; MRIIRS connection | solar installation Faridabad, sector-cluster terms, Ballabgarh, **Palwal** |
-| `/services/solar-pergola` | DLF pergola | solar pergola Delhi/Gurgaon, elevated solar structure, terrace solar |
+| `/services/solar-pergola` ✅ built (Dec 2026); structure by fabrication partner, no price | DLF pergola | solar pergola Delhi/Gurgaon, elevated solar structure, terrace solar |
 
 **Page-specific angles**
 - **South Delhi / premium:** subsidy is capped at 3 kW, so for large homes sell on **bill savings**, keeping the terrace usable (pergola or elevated structure), premium panels, battery backup and monitoring.
@@ -204,7 +204,7 @@ Rule: **every page must have real proof behind it** (an office, a photographed p
 - **West Delhi:** one roof with multiple electricity connections, each connection applying separately. Good for joint families.
 - **Gurgaon/Faridabad:** DHBVN process, central subsidy only (no Delhi top-up), 3-phase above 8 kW.
 
-**Homepage title/H1** (the current H1, "Powering Delhi, One Rooftop at a Time", doesn't contain the word "solar"):
+**Homepage title/H1** (the current H1, "Powering Delhi, One Rooftop at a Time", doesn't contain the word "solar"): **✅ Done (Dec 2026):** title "Rooftop Solar Installer in South Delhi & NCR | Raytrix Energy", H1 "Rooftop Solar for Homes in South Delhi, Gurgaon & Faridabad".
 - GPT suggests "Rooftop Solar Installer in South Delhi & Faridabad | Raytrix Energy". **Our recommendation** also keeps Gurgaon (DLF is a priority market): title "**Rooftop Solar Installer in South Delhi & NCR | Raytrix Energy**" (about 60 characters). H1: "**Rooftop solar for homes in South Delhi, Gurgaon & Faridabad**". Keep "Har Chhat Pe Solar" as the eyebrow text above it.
 - Add a short **"Based in Sangam Vihar, South Delhi"** section on the homepage linking to the Sangam Vihar case study.
 
