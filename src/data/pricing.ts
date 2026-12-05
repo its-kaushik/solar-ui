@@ -59,6 +59,28 @@ export const pricePackages: PricePackage[] = [
   },
 ];
 
+/**
+ * Faridabad-only package, shown in the on-grid vs hybrid comparison on the Faridabad page.
+ * Confirmed by the founder (5 Dec 2026): ₹4,25,000 GST-inclusive with a Deye lithium battery (5 kWh).
+ * Kept out of `pricePackages` because there is no published Delhi price for it.
+ * ⚠️ A Haryana price: valid until PRICE_VALID_UNTIL, review in January 2027 with the others.
+ */
+export const faridabadHybrid5kW = {
+  id: '5kw-hybrid-faridabad',
+  name: '5 kW Hybrid',
+  sizeKW: 5,
+  type: 'hybrid',
+  battery: 'Deye 5 kWh lithium battery',
+  /** Nominal 5 kWh, about 90% usable. */
+  batteryUsableKWh: 4.5,
+  bestFor: 'Larger Faridabad homes that want lights, fans, Wi-Fi and the fridge running through power cuts',
+  /** Haryana (Faridabad) price, GST included. */
+  price: 425000,
+} as const;
+
+/** Subsidy for the Faridabad hybrid: central PM Surya Ghar only (no Delhi state subsidy in Haryana). */
+export const faridabadHybridSubsidy = calculateCentralSubsidy(faridabadHybrid5kW.sizeKW, 'residential');
+
 export const regionLabels: Record<PriceRegion, { name: string; discoms: string; subsidyLabel: string }> = {
   delhi: {
     name: 'Delhi',

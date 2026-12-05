@@ -1,6 +1,6 @@
 import type { CalculatorInput, CalculatorResult } from '@/types';
 
-const CONSTANTS = {
+export const CONSTANTS = {
   // Generation
   UNITS_PER_KW_PER_MONTH: 120, // 4 units/day × 30 days (Delhi average)
 
