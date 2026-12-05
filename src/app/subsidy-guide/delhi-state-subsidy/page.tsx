@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, Calendar, CheckCircle, FileText, MessageCircle } from 'lucide-react';
+import { ArrowRight, CheckCircle, FileText, MessageCircle } from 'lucide-react';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import FAQSection from '@/components/FAQSection';
 import SectionWrapper from '@/components/SectionWrapper';
 import SectionHeading from '@/components/SectionHeading';
 import CTAButton from '@/components/CTAButton';
+import GuideByline from '@/components/GuideByline';
 import { CALLBACK_PROMISE, SCHEMA_IDS, SITE_URL, founder } from '@/lib/site';
 import { whatsappHref } from '@/lib/whatsapp';
 
@@ -201,24 +201,7 @@ export default function DelhiStateSubsidyPage() {
             What the September 2026 amendment to the Delhi Solar Energy Policy means for your home, explained from
             the official gazette.
           </p>
-          <div className="mt-4 flex flex-wrap items-center gap-4 text-sm text-gray-300">
-            <span className="inline-flex items-center gap-1">
-              <Calendar className="h-4 w-4" />
-              Updated {UPDATED_LABEL}
-            </span>
-            <Link href="/about#founder" className="inline-flex items-center gap-3 text-gray-200 hover:text-white">
-              <Image
-                src={founder.photo}
-                alt={founder.name}
-                width={36}
-                height={36}
-                className="h-9 w-9 rounded-full object-cover"
-              />
-              <span>
-                By <span className="font-semibold text-white">{founder.name}</span>, {founder.role}
-              </span>
-            </Link>
-          </div>
+          <GuideByline updatedLabel={UPDATED_LABEL} />
         </div>
       </section>
 
@@ -377,7 +360,10 @@ export default function DelhiStateSubsidyPage() {
             </li>
             <li>
               <span className="font-semibold text-text">Panels:</span> PM Surya Ghar requires DCR panels (Indian
-              modules with Indian cells); non-DCR panels make the installation ineligible for central subsidy.
+              modules with Indian cells); non-DCR panels make the installation ineligible for central subsidy.{' '}
+              <Link href="/subsidy-guide/dcr-solar-panels" className="font-semibold text-primary hover:text-primary-light">
+                What DCR means
+              </Link>
             </li>
           </ul>
         </div>
@@ -527,6 +513,7 @@ export default function DelhiStateSubsidyPage() {
             {[
               { label: 'PM Surya Ghar Yojana', href: '/subsidy-guide/pm-surya-ghar' },
               { label: 'How to Apply', href: '/subsidy-guide/how-to-apply' },
+              { label: 'DCR panels explained', href: '/subsidy-guide/dcr-solar-panels' },
               { label: 'Solar prices in Delhi', href: '/pricing#delhi' },
               { label: 'Rooftop solar in Delhi', href: '/service-areas/delhi' },
             ].map((link) => (
