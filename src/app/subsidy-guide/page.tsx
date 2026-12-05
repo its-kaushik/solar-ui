@@ -37,7 +37,7 @@ const subsidyCards = [
     title: 'Delhi State Subsidy',
     subtitle: 'Delhi Government',
     amount: 'Up to Rs 78,000',
-    description: 'Matching Delhi government capital subsidy for homes: Rs 52K for 2KW, Rs 78K for 3KW+.',
+    description: 'Delhi Solar Policy 2026: ₹26,000 per kW up to ₹78,000 for homes, and free solar up to 3 kW for homes using up to 400 units.',
     href: '/subsidy-guide/delhi-state-subsidy',
     color: 'bg-secondary/10 text-secondary',
   },
