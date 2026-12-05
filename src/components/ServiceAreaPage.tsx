@@ -14,21 +14,38 @@ import { whatsappHref, whatsappMessageForCity } from '@/lib/whatsapp';
 import { projects } from '@/data/projects';
 import { testimonials } from '@/data/testimonials';
 import { googleReviews } from '@/data/reviews';
+import {
+  PRICE_DATE_LABEL,
+  priceAfterSubsidy,
+  pricePackages,
+  regionLabels,
+  subsidyFor,
+} from '@/data/pricing';
+import { formatCurrency } from '@/lib/format';
+import { faridabadOffice } from '@/data/offices';
 
-const installationScope = [
-  'Free site survey and roof assessment',
-  'System design and panel layout',
-  'Galvanized mounting structure and panel installation',
-  'Inverter, DC/AC SPD, lightning arrestor, and earthing',
-  'DHBVN net-meter application and bi-directional meter (fee included)',
-  'DISCOM coordination and inspection',
-  'Complete PM Surya Ghar subsidy paperwork',
-  '5 years free maintenance (3 visits/year)',
-];
+function installationScope(area: ServiceArea) {
+  return [
+    'Free site survey and roof assessment',
+    'System design and panel layout',
+    'Galvanized mounting structure and panel installation',
+    'Inverter, DC/AC SPD, lightning arrestor, and earthing',
+    `${area.discomShort} net-meter application and bi-directional meter (fee included)`,
+    'DISCOM coordination and inspection',
+    area.region === 'delhi'
+      ? 'Complete PM Surya Ghar and Delhi state subsidy paperwork'
+      : 'Complete PM Surya Ghar subsidy paperwork',
+    '5 years free maintenance (3 visits/year)',
+  ];
+}
 
 export default function ServiceAreaPage({ area }: { area: ServiceArea }) {
   const localProjects = projects.filter((p) => p.serviceArea === area.slug);
-  const localTestimonials = testimonials.filter((t) => t.area?.includes(area.city));
+  const reviewAreas = area.testimonialAreas ?? [area.city];
+  const localTestimonials = testimonials.filter((t) => reviewAreas.some((a) => t.area?.includes(a)));
+  const regionName = regionLabels[area.region].name;
+  const surveyText = area.surveyCta ?? `Book my free site survey in ${area.city}`;
+  const office = area.office;
   const surveyHref = `/contact?city=${area.slug}&type=residential#form`;
   const whatsappLink = whatsappHref(whatsappMessageForCity(area.slug));
 
@@ -43,9 +60,14 @@ export default function ServiceAreaPage({ area }: { area: ServiceArea }) {
             name: `Solar Panel Installation in ${area.city}`,
             // Entities live in the sitewide graph (layout); reference them by @id.
             provider: {
-              '@id': area.slug === 'faridabad' ? SCHEMA_IDS.faridabadOffice : SCHEMA_IDS.organization,
+              '@id':
+                office === faridabadOffice
+                  ? SCHEMA_IDS.faridabadOffice
+                  : area.region === 'delhi'
+                    ? SCHEMA_IDS.delhiOffice
+                    : SCHEMA_IDS.organization,
             },
-            areaServed: { '@type': 'City', name: area.city },
+            areaServed: (area.areaServedNames ?? [area.city]).map((name) => ({ '@type': 'Place', name })),
             serviceType: 'Rooftop Solar Panel Installation',
           }),
         }}
@@ -54,9 +76,15 @@ export default function ServiceAreaPage({ area }: { area: ServiceArea }) {
       {/* Hero */}
       <section className="bg-primary py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
-          <Breadcrumbs items={[{ label: 'Service Areas' }, { label: area.city }]} />
+          <Breadcrumbs
+            items={[
+              { label: 'Service Areas' },
+              ...(area.parent ? [area.parent] : []),
+              { label: area.breadcrumbLabel ?? area.city },
+            ]}
+          />
           <h1 className="font-heading text-3xl font-bold text-text-inverse sm:text-4xl">
-            Solar Panel Installation in {area.city}
+            {area.h1 ?? `Solar Panel Installation in ${area.city}`}
           </h1>
           <p className="mx-auto mt-3 max-w-2xl text-base text-gray-300 sm:text-lg">
             {area.heroSubtitle}
@@ -66,7 +94,7 @@ export default function ServiceAreaPage({ area }: { area: ServiceArea }) {
             className="mt-6 flex flex-col items-center gap-3 sm:flex-row sm:justify-center"
           >
             <CTAButton
-              text={`Book my free site survey in ${area.city}`}
+              text={surveyText}
               href={surveyHref}
               variant="secondary"
               className="w-full sm:w-auto"
@@ -78,7 +106,7 @@ export default function ServiceAreaPage({ area }: { area: ServiceArea }) {
               className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl border border-white px-6 font-heading text-base font-semibold text-white transition-colors hover:bg-white hover:text-primary sm:w-auto"
             >
               <MessageCircle className="h-5 w-5" />
-              WhatsApp us your sector
+              {area.whatsappCta ?? 'WhatsApp us your sector'}
             </a>
           </div>
           <p className="mt-3 text-sm text-gray-300">{CALLBACK_PROMISE}</p>
@@ -91,7 +119,7 @@ export default function ServiceAreaPage({ area }: { area: ServiceArea }) {
       {/* Intro */}
       <SectionWrapper>
         <SectionHeading
-          title={`Rooftop Solar in ${area.city}`}
+          title={area.introTitle ?? `Rooftop Solar in ${area.city}`}
           subtitle={`Serviced by ${area.discomFull}`}
         />
         <div className="mx-auto max-w-3xl space-y-4 text-sm leading-relaxed text-text-light sm:text-base">
@@ -116,7 +144,7 @@ export default function ServiceAreaPage({ area }: { area: ServiceArea }) {
       <SectionWrapper className="bg-bg-white">
         <div className="mx-auto max-w-3xl rounded-2xl bg-secondary/10 p-6 text-center sm:p-8">
           <p className="font-heading text-sm font-semibold uppercase tracking-wider text-primary">
-            PM Surya Ghar Subsidy in {area.city}
+            {area.subsidyTitle ?? `PM Surya Ghar Subsidy in ${area.city}`}
           </p>
           <p className="mt-2 font-heading text-3xl font-bold text-primary sm:text-4xl">
             Up to {area.subsidyMax}
@@ -138,6 +166,104 @@ export default function ServiceAreaPage({ area }: { area: ServiceArea }) {
         </div>
       </SectionWrapper>
 
+      {/* DISCOM map (Delhi hub) */}
+      {area.discomTable && (
+        <SectionWrapper>
+          <SectionHeading
+            title={`Which DISCOM Serves Your Home in ${area.city}?`}
+            subtitle="We handle net metering with every one of them. Your DISCOM's name is printed at the top of your electricity bill."
+          />
+          <div className="mx-auto max-w-3xl overflow-x-auto">
+            <table className="w-full text-left text-sm">
+              <thead>
+                <tr className="border-b border-gray-200">
+                  <th className="py-3 pr-4 font-heading font-bold text-text">DISCOM</th>
+                  <th className="py-3 font-heading font-bold text-text">Main areas</th>
+                </tr>
+              </thead>
+              <tbody>
+                {area.discomTable.map((row) => (
+                  <tr key={row.discom} className="border-b border-gray-100 align-top">
+                    <td className="py-3 pr-4 font-semibold whitespace-nowrap text-text">{row.discom}</td>
+                    <td className="py-3 text-text-light">{row.areas}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p className="mt-3 text-xs text-text-light">
+              DISCOM boundaries don&apos;t always follow colony names, so check your bill if you&apos;re near a border.
+            </p>
+          </div>
+        </SectionWrapper>
+      )}
+
+      {/* Page-specific sections */}
+      {area.sections?.map((section) => (
+        <SectionWrapper key={section.title}>
+          <SectionHeading title={section.title} subtitle={section.subtitle} />
+          <div className="mx-auto max-w-3xl space-y-4 text-sm leading-relaxed text-text-light sm:text-base">
+            {section.paragraphs?.map((para, i) => (
+              <p key={i}>{para}</p>
+            ))}
+            {section.bullets && (
+              <div className="grid gap-4 sm:grid-cols-2">
+                {section.bullets.map((b) => (
+                  <div key={b.title} className="rounded-2xl bg-bg-white p-5 shadow-sm">
+                    <h3 className="font-heading text-base font-bold text-text">{b.title}</h3>
+                    <p className="mt-2 text-sm text-text-light">{b.text}</p>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </SectionWrapper>
+      ))}
+
+      {/* Prices for this region (from src/data/pricing.ts) */}
+      <SectionWrapper className="bg-bg-white">
+        <SectionHeading
+          title={`Solar Prices in ${regionName} (${PRICE_DATE_LABEL})`}
+          subtitle="Starting prices, GST included. Your exact price is confirmed after a free site survey."
+        />
+        <div className="mx-auto max-w-3xl overflow-x-auto">
+          <table className="w-full text-left text-sm">
+            <thead>
+              <tr className="border-b border-gray-200">
+                <th className="py-3 pr-4 font-heading font-bold text-text">System</th>
+                <th className="py-3 pr-4 font-heading font-bold text-text">Price</th>
+                <th className="py-3 font-heading font-bold text-text">After subsidy (up to)</th>
+              </tr>
+            </thead>
+            <tbody>
+              {pricePackages.map((pkg) => (
+                <tr key={pkg.id} className="border-b border-gray-100">
+                  <td className="py-3 pr-4 font-medium text-text">
+                    {pkg.name}
+                    {pkg.battery ? ` (${pkg.battery})` : ''}
+                  </td>
+                  <td className="py-3 pr-4 text-text-light">{formatCurrency(pkg.prices[area.region])}</td>
+                  <td className="py-3 font-semibold text-primary">
+                    {formatCurrency(priceAfterSubsidy(pkg, area.region))}
+                    <span className="ml-1 text-xs font-normal text-text-light">
+                      (−{formatCurrency(subsidyFor(pkg, area.region))})
+                    </span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <div className="mt-4 text-center">
+            <Link
+              href={`/pricing#${area.region}`}
+              className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:text-primary-light"
+            >
+              What&apos;s included in every price
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+        </div>
+      </SectionWrapper>
+
       {/* What's included */}
       <SectionWrapper>
         <SectionHeading
@@ -145,7 +271,7 @@ export default function ServiceAreaPage({ area }: { area: ServiceArea }) {
           subtitle={`End-to-end installation in ${area.city} — we handle everything, including ${area.discomShort} paperwork.`}
         />
         <div className="mx-auto max-w-2xl space-y-3">
-          {installationScope.map((item) => (
+          {installationScope(area).map((item) => (
             <div key={item} className="flex items-start gap-3 rounded-xl bg-bg-white p-4 shadow-sm">
               <CheckCircle className="mt-0.5 h-5 w-5 flex-shrink-0 text-accent" />
               <span className="text-sm text-text">{item}</span>
@@ -159,7 +285,7 @@ export default function ServiceAreaPage({ area }: { area: ServiceArea }) {
         <SectionWrapper className="bg-bg-white">
           <SectionHeading
             title={`Our Work in ${area.city}`}
-            subtitle="A recent installation in your area."
+            subtitle={localProjects.length > 1 ? 'Recent installations.' : 'A recent installation in your area.'}
           />
           <div className="mx-auto grid max-w-4xl gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {localProjects.map((project) => (
@@ -200,7 +326,7 @@ export default function ServiceAreaPage({ area }: { area: ServiceArea }) {
 
       {/* Map */}
       <SectionWrapper className="bg-bg-white">
-        <SectionHeading title={`Serving All of ${area.city}`} />
+        <SectionHeading title={area.mapTitle ?? `Serving All of ${area.city}`} />
         <div className="mx-auto max-w-3xl">
           <div className="overflow-hidden rounded-2xl">
             <iframe
@@ -241,26 +367,48 @@ export default function ServiceAreaPage({ area }: { area: ServiceArea }) {
         </div>
       </SectionWrapper>
 
+      {/* Related local pages */}
+      {area.related && area.related.length > 0 && (
+        <SectionWrapper>
+          <SectionHeading title="Related Pages" />
+          <div className="mx-auto grid max-w-4xl gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {area.related.map((r) => (
+              <Link
+                key={r.href}
+                href={r.href}
+                className="group rounded-2xl bg-bg-white p-5 shadow-sm transition-shadow hover:shadow-md"
+              >
+                <span className="flex items-center gap-1 font-heading text-base font-bold text-primary">
+                  {r.label}
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                </span>
+                <span className="mt-2 block text-sm text-text-light">{r.text}</span>
+              </Link>
+            ))}
+          </div>
+        </SectionWrapper>
+      )}
+
       <FAQSection faqs={area.faqs.map((f) => ({ q: f.q, a: f.a }))} />
 
       {/* CTA */}
       <SectionWrapper className="bg-bg-white">
         <div className="text-center">
           <h2 className="font-heading text-2xl font-bold text-text sm:text-3xl">
-            Book a Free Site Survey in {area.city}
+            {area.surveyCta ? 'Book a Free Site Survey' : `Book a Free Site Survey in ${area.city}`}
           </h2>
           <p className="mt-2 text-text-light">
             We&apos;ll assess your roof and give you an exact quote and subsidy figure — no obligation.
           </p>
           <div className="mt-6 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
-            <CTAButton text={`Book my free site survey in ${area.city}`} href={surveyHref} />
+            <CTAButton text={surveyText} href={surveyHref} />
             <CTAButton text="See My Savings in 30 Seconds" href="/solar-calculator" variant="outline" />
           </div>
           <Link
-            href="/pricing#haryana"
+            href={`/pricing#${area.region}`}
             className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-primary hover:text-primary-light"
           >
-            See our Haryana prices
+            See our {regionName} prices
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>

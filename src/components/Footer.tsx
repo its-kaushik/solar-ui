@@ -26,6 +26,8 @@ const footerLinks = {
     title: 'Service Areas',
     links: [
       { label: 'Solar in Delhi', href: '/services/residential' },
+      { label: 'Solar in Delhi', href: '/service-areas/delhi' },
+      { label: 'Farmhouse Solar (Chhatarpur)', href: '/service-areas/chhatarpur-farmhouses' },
       { label: 'Solar in Faridabad', href: '/service-areas/faridabad' },
       { label: 'Solar in Gurgaon', href: '/service-areas/gurgaon' },
     ],
